@@ -949,3 +949,66 @@ body.jls-scroll-page{margin:0;background:#f6f8fc}
 }
 
 /* JL_SETTINGS_CHILD_ACCOUNTS_END */
+
+/* JL_SETTINGS_ADD_CHILD_FORM_START */
+
+.jls-add-child-panel{min-height:690px;padding:28px 26px 25px}
+.jls-add-child-panel>header h2{margin:0;font-size:18px;font-weight:600}
+.jls-add-child-panel>header p{margin:7px 0 0;color:#637096;font-size:10.5px}
+.jls-avatar-setup{margin-top:25px}
+.jls-avatar-setup>h3{margin:0 0 14px;font-size:11px;font-weight:600}
+.jls-avatar-setup-grid{display:grid;grid-template-columns:185px minmax(0,1fr);gap:20px;align-items:start}
+.jls-photo-upload{min-height:218px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border:1.5px dashed #aebfdf;border-radius:11px;color:#0b55f5;background:#fbfdff;text-align:center;cursor:pointer}
+.jls-photo-upload input{width:1px;height:1px;position:absolute;overflow:hidden;opacity:0}
+.jls-photo-upload>span{width:50px;height:50px;display:grid;place-items:center}
+.jls-photo-upload svg,.jls-add-child-submit svg,.jls-edit-later-note svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.jls-photo-upload svg{width:39px;height:39px}
+.jls-photo-upload strong{margin-top:9px;font-size:11px;font-weight:600}
+.jls-photo-upload small{margin-top:7px;color:#667398;font-size:8.5px}
+.jls-photo-upload img{width:100%;height:218px;object-fit:cover}
+.jls-avatar-picker>p{margin:0 0 12px;color:#5c698f;font-size:10px}
+.jls-avatar-picker>div{display:grid;grid-template-columns:repeat(4,minmax(60px,1fr));gap:10px}
+.jls-avatar-picker button{aspect-ratio:1;min-height:78px;display:grid;place-items:center;border:1px solid #d8e1ee;border-radius:10px;color:#17224f;background:#fff;cursor:pointer}
+.jls-avatar-picker button.is-selected{border-color:#0b55f5;box-shadow:0 0 0 1px #0b55f5}
+.jls-avatar-picker button span{font-size:45px;filter:drop-shadow(0 8px 7px rgba(42,58,103,.12))}
+.jls-add-child-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;margin-top:28px}
+.jls-add-child-fields label>span{display:block;margin-bottom:8px;color:#17224f;font-size:10.5px;font-weight:600}
+.jls-add-child-fields label>span small{color:#7180a2;font-weight:400}
+.jls-add-child-fields label>div{min-height:47px;position:relative;display:flex;align-items:center;border:1px solid #d8e1ee;border-radius:9px;background:#fff}
+.jls-add-child-fields label>div>svg{width:18px;height:18px;position:absolute;left:13px;color:#7385ad}
+.jls-add-child-fields input,.jls-add-child-fields select{width:100%;height:45px;border:0;outline:0;padding:0 13px 0 42px;color:#4d5b84;background:transparent;font-size:10px}
+.jls-add-child-fields select{appearance:auto}
+.jls-nickname-field{grid-column:1/-1}
+.jls-nickname-field>small{display:block;margin-top:6px;color:#7080a3;font-size:8.5px}
+.jls-smile-icon{position:absolute;left:13px;color:#7385ad;font-size:18px}
+.jls-edit-later-note{min-height:43px;display:flex;align-items:center;gap:9px;margin-top:20px;padding:0 13px;border-radius:8px;color:#365589;background:#f2f6ff}
+.jls-edit-later-note span{width:20px;height:20px;display:grid;place-items:center;color:#0b55f5}
+.jls-edit-later-note svg{width:17px;height:17px}
+.jls-edit-later-note p{margin:0;font-size:9px}
+.jls-add-child-actions{display:grid;grid-template-columns:1fr 1.06fr;gap:16px;margin-top:18px}
+.jls-add-child-actions button{min-height:46px;border-radius:9px;font-size:10.5px;font-weight:600;cursor:pointer}
+.jls-add-child-cancel{border:1px solid #0b55f5;color:#0b55f5;background:#fff}
+.jls-add-child-submit{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;color:#fff;background:linear-gradient(180deg,#1163ff,#064be8);box-shadow:0 10px 20px rgba(11,85,245,.16)}
+.jls-add-child-submit svg{width:19px;height:19px}
+
+@media(max-width:900px){
+  .jls-add-child-panel{min-height:0;padding:20px 16px 22px}
+  .jls-avatar-setup-grid{grid-template-columns:170px minmax(0,1fr)}
+  .jls-avatar-picker button{min-height:70px}
+}
+@media(max-width:650px){
+  .jls-avatar-setup-grid{grid-template-columns:1fr}
+  .jls-photo-upload{min-height:185px}
+  .jls-photo-upload img{height:185px}
+  .jls-avatar-picker>div{grid-template-columns:repeat(4,minmax(54px,1fr))}
+  .jls-add-child-fields{grid-template-columns:1fr}
+  .jls-nickname-field{grid-column:auto}
+}
+@media(max-width:420px){
+  .jls-avatar-picker>div{grid-template-columns:repeat(4,1fr);gap:7px}
+  .jls-avatar-picker button{min-height:61px}
+  .jls-avatar-picker button span{font-size:36px}
+  .jls-add-child-actions{grid-template-columns:1fr}
+}
+
+/* JL_SETTINGS_ADD_CHILD_FORM_END */

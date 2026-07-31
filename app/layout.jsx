@@ -1,4 +1,5 @@
 import './globals.css';
+import GlobalNotifications from './components/GlobalNotifications';
 
 export const metadata = {
   title: 'Login | JuniorLabs',
@@ -35,7 +36,8 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>{children}        <GlobalNotifications />
+</body>
     </html>
   );
 }

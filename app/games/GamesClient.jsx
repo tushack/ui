@@ -12,7 +12,7 @@ const sidebarItems = [
   ['progress', 'Progress', '#progress'],
   ['achievements', 'Achievements', '#achievements'],
   ['certificates', 'Certificates', '#certificates'],
-  ['parent', 'Parent Zone', '#parent-zone'],
+  ['parent', 'Parent Zone', '/parent-zone'],
   ['billing', 'Billing & Plans', '#billing'],
   ['settings', 'Settings', '/settings'],
   ['support', 'Help & Support', '#support'],

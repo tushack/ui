@@ -12,7 +12,7 @@ const sidebarItems = [
   ['progress', 'Progress', '#progress'],
   ['achievements', 'Achievements', '#achievements'],
   ['certificates', 'Certificates', '#certificates'],
-  ['parent', 'Parent Zone', '#parent-zone'],
+  ['parent', 'Parent Zone', '/parent-zone'],
   ['billing', 'Billing & Plans', '#billing'],
   ['settings', 'Settings', '/settings'],
   ['support', 'Help & Support', '#support'],
@@ -53,6 +53,9 @@ const childProfiles = [
     progress: 85,
   },
 ];
+
+const addChildAvatars = ['👦', '👧', '🧒', '👩‍🦱', '👦🏻', '👧🏽', '🧒🏽', '👩🏻'];
+
 
 
 function Icon({ name }) {
@@ -253,11 +256,44 @@ function ChildCardIcon({ type }) {
   );
 }
 
+
+function UploadPhotoIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 18H5.5a3.5 3.5 0 0 1-.5-7A6.5 6.5 0 0 1 17.5 9a4.5 4.5 0 0 1 1 8.9H17" />
+      <path d="m8 12 4-4 4 4M12 8v11" />
+    </svg>
+  );
+}
+
+function CreateChildIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="9" cy="7" r="3" />
+      <path d="M3 20c.7-4.3 2.7-6.5 6-6.5 1.5 0 2.8.4 3.8 1.3" />
+      <path d="M18 13v7M14.5 16.5h7" />
+    </svg>
+  );
+}
+
+function SparkleIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m12 3 1.2 3.8L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2L12 3Z" />
+      <path d="m18 13 .8 2.2L21 16l-2.2.8L18 19l-.8-2.2L15 16l2.2-.8L18 13Z" />
+    </svg>
+  );
+}
+
 export default function SettingsClient() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('profile');
   const [saved, setSaved] = useState(false);
   const [activeChild, setActiveChild] = useState('arjun');
+  const [addChildMode, setAddChildMode] = useState(false);
+  const [selectedAvatar, setSelectedAvatar] = useState(addChildAvatars[0]);
+  const [uploadedPhoto, setUploadedPhoto] = useState('');
+  const [childCreated, setChildCreated] = useState(false);
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -279,6 +315,54 @@ export default function SettingsClient() {
     setSaved(true);
     window.setTimeout(() => setSaved(false), 2000);
   }
+
+  function handleAddChildPhoto(event) {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    if (!['image/jpeg', 'image/png'].includes(file.type)) {
+      window.alert('Please choose a JPG or PNG image.');
+      event.target.value = '';
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      window.alert('Image size must be 2MB or less.');
+      event.target.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      setUploadedPhoto(String(reader.result || ''));
+      setSelectedAvatar('');
+    };
+
+    reader.readAsDataURL(file);
+  }
+
+  function handleCreateChild(event) {
+    event.preventDefault();
+
+    const form = new FormData(event.currentTarget);
+    const childName = String(form.get('childName') || '').trim();
+    const childGrade = String(form.get('childGrade') || '').trim();
+
+    if (!childName || !childGrade) return;
+
+    setChildCreated(true);
+
+    window.setTimeout(() => {
+      setChildCreated(false);
+      setAddChildMode(false);
+      event.currentTarget.reset();
+      setUploadedPhoto('');
+      setSelectedAvatar(addChildAvatars[0]);
+    }, 900);
+  }
+
 
   return (
     <main className="jls-page">
@@ -656,98 +740,268 @@ export default function SettingsClient() {
               ) : null}
 
               {activeSection === 'children' ? (
-                <section className="jls-children-panel">
-                  <header>
-                    <h2>Select Child / Add Account</h2>
-                    <p>Switch between your child profiles or add a new learner account.</p>
-                  </header>
+                addChildMode ? (
+                  <form className="jls-add-child-panel" onSubmit={handleCreateChild}>
+                    <header>
+                      <h2>Add New Child Account</h2>
+                      <p>Create a learner profile for your child.</p>
+                    </header>
 
-                  <section className="jls-child-profiles">
-                    <h3>Your Child Profiles</h3>
+                    <section className="jls-avatar-setup">
+                      <h3>Upload Photo or Choose Avatar</h3>
 
-                    <div className="jls-child-profile-grid">
-                      {childProfiles.map((child) => {
-                        const isActive = activeChild === child.id;
+                      <div className="jls-avatar-setup-grid">
+                        <label className="jls-photo-upload">
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png"
+                            onChange={handleAddChildPhoto}
+                          />
 
-                        return (
-                          <article
-                            className={isActive ? 'jls-child-profile-card is-active' : 'jls-child-profile-card'}
-                            key={child.id}
-                          >
-                            {isActive ? (
-                              <span className="jls-current-badge">
-                                <i />
-                                Currently Active
-                              </span>
-                            ) : null}
+                          {uploadedPhoto ? (
+                            <img src={uploadedPhoto} alt="Selected child profile preview" />
+                          ) : (
+                            <>
+                              <span aria-hidden="true"><UploadPhotoIcon /></span>
+                              <strong>Upload Photo</strong>
+                              <small>JPG, PNG up to 2MB</small>
+                            </>
+                          )}
+                        </label>
 
-                            <div className="jls-child-card-head">
-                              <div className="jls-child-profile-avatar" aria-hidden="true">
-                                {child.avatar}
-                              </div>
-
-                              <div>
-                                <h4>{child.name}</h4>
-                                <p>{child.grade}</p>
-                              </div>
-                            </div>
-
-                            <div className="jls-child-lessons">
-                              <ChildCardIcon type="book" />
-                              <span>{child.lessons} Lessons Completed</span>
-                            </div>
-
-                            <div className="jls-child-progress">
-                              <span>
-                                <i style={{ width: child.progress + '%' }} />
-                              </span>
-                              <strong>{child.progress}%</strong>
-                            </div>
-
-                            <div className="jls-child-card-actions">
-                              <button
-                                type="button"
-                                className={isActive ? 'jls-child-primary is-active' : 'jls-child-primary'}
-                                onClick={() => setActiveChild(child.id)}
-                              >
-                                {isActive ? (
-                                  <>
-                                    <ChildCardIcon type="check" />
-                                    Active
-                                  </>
-                                ) : (
-                                  'Switch To This Child'
-                                )}
-                              </button>
-
-                              <button type="button" className="jls-child-manage">
-                                <ChildCardIcon type="settings" />
-                                Manage
-                              </button>
-                            </div>
-                          </article>
-                        );
-                      })}
-
-                      <article className="jls-add-child-card">
-                        <div className="jls-add-child-top">
-                          <span aria-hidden="true">
-                            <ChildCardIcon type="plus" />
-                          </span>
+                        <div className="jls-avatar-picker">
+                          <p>Or choose an avatar</p>
 
                           <div>
-                            <h4>Add New Child</h4>
-                            <p>Create another learner profile.</p>
+                            {addChildAvatars.map((avatar) => (
+                              <button
+                                type="button"
+                                className={!uploadedPhoto && selectedAvatar === avatar ? 'is-selected' : ''}
+                                key={avatar}
+                                aria-label={'Choose avatar ' + avatar}
+                                onClick={() => {
+                                  setSelectedAvatar(avatar);
+                                  setUploadedPhoto('');
+                                }}
+                              >
+                                <span aria-hidden="true">{avatar}</span>
+                              </button>
+                            ))}
                           </div>
                         </div>
+                      </div>
+                    </section>
 
-                        <button type="button">Add Account</button>
-                      </article>
+                    <section className="jls-add-child-fields">
+                      <label>
+                        <span>Child Name</span>
+                        <div>
+                          <FieldIcon />
+                          <input
+                            type="text"
+                            name="childName"
+                            placeholder="Enter child's full name"
+                            autoComplete="name"
+                            required
+                          />
+                        </div>
+                      </label>
+
+                      <label>
+                        <span>Class / Grade</span>
+                        <div>
+                          <FieldIcon type="school" />
+                          <select name="childGrade" required defaultValue="">
+                            <option value="" disabled>Select class or grade</option>
+                            <option value="Grade 3">Grade 3</option>
+                            <option value="Grade 4">Grade 4</option>
+                            <option value="Grade 5">Grade 5</option>
+                            <option value="Grade 6">Grade 6</option>
+                            <option value="Grade 7">Grade 7</option>
+                            <option value="Grade 8">Grade 8</option>
+                            <option value="Grade 9">Grade 9</option>
+                            <option value="Grade 10">Grade 10</option>
+                          </select>
+                        </div>
+                      </label>
+
+                      <label>
+                        <span>Date of Birth</span>
+                        <div>
+                          <FieldIcon type="calendar" />
+                          <input type="date" name="dateOfBirth" required />
+                        </div>
+                      </label>
+
+                      <label>
+                        <span>School Name</span>
+                        <div>
+                          <FieldIcon type="school" />
+                          <input type="text" name="schoolName" placeholder="Enter school name" />
+                        </div>
+                      </label>
+
+                      <label className="jls-nickname-field">
+                        <span>Nickname <small>(optional)</small></span>
+                        <div>
+                          <span className="jls-smile-icon" aria-hidden="true">☺</span>
+                          <input type="text" name="nickname" placeholder="Enter a nickname" />
+                        </div>
+                        <small>This will be used to personalize their experience.</small>
+                      </label>
+                    </section>
+
+                    <aside className="jls-edit-later-note">
+                      <span aria-hidden="true"><SparkleIcon /></span>
+                      <p>You can always edit these details later.</p>
+                    </aside>
+
+                    <div className="jls-add-child-actions">
+                      <button
+                        type="button"
+                        className="jls-add-child-cancel"
+                        onClick={() => {
+                          setAddChildMode(false);
+                          setUploadedPhoto('');
+                          setSelectedAvatar(addChildAvatars[0]);
+                        }}
+                      >
+                        Cancel
+                      </button>
+
+                      <button className="jls-add-child-submit" type="submit">
+                        <CreateChildIcon />
+                        {childCreated ? 'Account Created' : 'Create Account'}
+                      </button>
                     </div>
-                  </section>
+                  </form>
+                ) : (
+                  <section className="jls-children-panel">
+                    <header>
+                      <h2>Select Child / Add Account</h2>
+                      <p>Switch between your child profiles or add a new learner account.</p>
+                    </header>
 
-                
-                </section>
+                    <section className="jls-child-profiles">
+                      <h3>Your Child Profiles</h3>
+
+                      <div className="jls-child-profile-grid">
+                        {childProfiles.map((child) => {
+                          const isActive = activeChild === child.id;
+
+                          return (
+                            <article
+                              className={isActive ? 'jls-child-profile-card is-active' : 'jls-child-profile-card'}
+                              key={child.id}
+                            >
+                              {isActive ? (
+                                <span className="jls-current-badge">
+                                  <i />
+                                  Currently Active
+                                </span>
+                              ) : null}
+
+                              <div className="jls-child-card-head">
+                                <div className="jls-child-profile-avatar" aria-hidden="true">
+                                  {child.avatar}
+                                </div>
+
+                                <div>
+                                  <h4>{child.name}</h4>
+                                  <p>{child.grade}</p>
+                                </div>
+                              </div>
+
+                              <div className="jls-child-lessons">
+                                <ChildCardIcon type="book" />
+                                <span>{child.lessons} Lessons Completed</span>
+                              </div>
+
+                              <div className="jls-child-progress">
+                                <span>
+                                  <i style={{ width: child.progress + '%' }} />
+                                </span>
+                                <strong>{child.progress}%</strong>
+                              </div>
+
+                              <div className="jls-child-card-actions">
+                                <button
+                                  type="button"
+                                  className={isActive ? 'jls-child-primary is-active' : 'jls-child-primary'}
+                                  onClick={() => setActiveChild(child.id)}
+                                >
+                                  {isActive ? (
+                                    <>
+                                      <ChildCardIcon type="check" />
+                                      Active
+                                    </>
+                                  ) : (
+                                    'Switch To This Child'
+                                  )}
+                                </button>
+
+                                <button type="button" className="jls-child-manage">
+                                  <ChildCardIcon type="settings" />
+                                  Manage
+                                </button>
+                              </div>
+                            </article>
+                          );
+                        })}
+
+                        <article className="jls-add-child-card">
+                          <div className="jls-add-child-top">
+                            <span aria-hidden="true"><ChildCardIcon type="plus" /></span>
+                            <div>
+                              <h4>Add New Child</h4>
+                              <p>Create another learner profile.</p>
+                            </div>
+                          </div>
+
+                          <button type="button" onClick={() => setAddChildMode(true)}>
+                            Add Account
+                          </button>
+                        </article>
+                      </div>
+                    </section>
+
+                    <section className="jls-manage-children">
+                      <header>
+                        <h3>Manage Child Accounts</h3>
+                        <p>Manage your child profiles and their learning data.</p>
+                      </header>
+
+                      <div>
+                        <button type="button">
+                          <span className="blue" aria-hidden="true"><ChildCardIcon type="edit" /></span>
+                          <div>
+                            <strong>Edit child details</strong>
+                            <small>Update name, grade, school and other information.</small>
+                          </div>
+                          <i aria-hidden="true"><ChildCardIcon type="arrow" /></i>
+                        </button>
+
+                        <button type="button">
+                          <span className="purple" aria-hidden="true"><ChildCardIcon type="progress" /></span>
+                          <div>
+                            <strong>View learning progress</strong>
+                            <small>Review detailed progress and performance reports.</small>
+                          </div>
+                          <i aria-hidden="true"><ChildCardIcon type="arrow" /></i>
+                        </button>
+
+                        <button type="button">
+                          <span className="red" aria-hidden="true"><ChildCardIcon type="trash" /></span>
+                          <div>
+                            <strong>Remove profile</strong>
+                            <small>Remove a child profile and associated data.</small>
+                          </div>
+                          <i aria-hidden="true"><ChildCardIcon type="arrow" /></i>
+                        </button>
+                      </div>
+                    </section>
+                  </section>
+                )
               ) : null}
 
               {activeSection === 'about' ? (
@@ -756,7 +1010,6 @@ export default function SettingsClient() {
                   <p>JuniorLabs helps children build future-ready skills through safe and interactive learning.</p>
                   <dl className="jls-about">
                     <div><dt>App Version</dt><dd>2.1.0</dd></div>
-                    <div><dt>Environment</dt><dd>Production</dd></div>
                     <div><dt>Last Updated</dt><dd>July 2026</dd></div>
                   </dl>
                 </section>
@@ -772,15 +1025,11 @@ export default function SettingsClient() {
 
               {activeSection === 'disable' ? (
                 <section className="jls-about-card">
-                  <header>
-                    <span aria-hidden="true">⚗</span>
-                    <h2>About JuniorLabs</h2>
-                  </header>
+                
 
                   <strong>Version 2.1.0</strong>
                   <p>You&apos;re using the latest version.</p>
 
-                  <div className="jls-about-flask" aria-hidden="true">⚗</div>
                 </section>
               ) : activeSection === 'password' ? (
                 <section className="jls-password-version">
@@ -793,10 +1042,8 @@ export default function SettingsClient() {
                 </section>
               ) : (
                 <section className="jls-version">
-                  <header><span>⚗</span><h2>JuniorLabs</h2></header>
                   <strong>App Version 2.1.0</strong>
                   <p>You&apos;re using the latest version.</p>
-                  <i>⚗</i>
                 </section>
               )}
             </aside>          
