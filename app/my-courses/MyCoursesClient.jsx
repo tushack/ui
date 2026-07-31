@@ -7,14 +7,14 @@ import { useEffect, useMemo, useState } from 'react';
 const sidebarItems = [
   ['dashboard', 'Dashboard', '/student-dashboard'],
   ['courses', 'My Courses', '/my-courses'],
-  ['games', 'Games', '#games'],
+  ['games', 'Games', '/games'],
   ['practice', 'Practice', '#practice'],
   ['progress', 'Progress', '#progress'],
   ['achievements', 'Achievements', '#achievements'],
   ['certificates', 'Certificates', '#certificates'],
   ['parent', 'Parent Zone', '#parent-zone'],
   ['billing', 'Billing & Plans', '#billing'],
-  ['settings', 'Settings', '#settings'],
+  ['settings', 'Settings', '/settings'],
   ['support', 'Help & Support', '#support'],
 ];
 
@@ -22,7 +22,6 @@ const courses = [
   {
     slug: 'logical-thinking',
     title: 'Logical Thinking',
-    grade: 'Grade 5',
     status: 'In Progress',
     progress: 65,
     lessons: '18 / 27 Lessons',
@@ -34,7 +33,6 @@ const courses = [
   {
     slug: 'python-coding',
     title: 'Python Coding',
-    grade: 'Grade 6',
     status: 'In Progress',
     progress: 40,
     lessons: '12 / 30 Lessons',
@@ -46,7 +44,6 @@ const courses = [
   {
     slug: 'game-development',
     title: 'Game Development',
-    grade: 'Grade 6',
     status: 'Not Started',
     progress: 0,
     lessons: '0 / 24 Lessons',
@@ -58,7 +55,6 @@ const courses = [
   {
     slug: 'cyber-safety',
     title: 'Cyber Safety',
-    grade: 'Grade 5',
     status: 'In Progress',
     progress: 30,
     lessons: '9 / 30 Lessons',
@@ -70,7 +66,6 @@ const courses = [
   {
     slug: 'ai-explorer',
     title: 'AI Explorer',
-    grade: 'Grade 7',
     status: 'Not Started',
     progress: 0,
     lessons: '0 / 25 Lessons',
@@ -296,7 +291,7 @@ export default function MyCoursesClient() {
         (activeFilter === 'Completed' && course.progress === 100);
 
       const searchable =
-        course.title + ' ' + course.grade + ' ' + course.description;
+        course.title + ' ' + course.description;
 
       return matchesFilter &&
         searchable.toLowerCase().includes(query.trim().toLowerCase());
@@ -479,13 +474,13 @@ export default function MyCoursesClient() {
                   </div>
 
                   <div className="jlmc-course-actions">
-                    <button
-                      type="button"
+                    <Link
                       className={course.progress === 0 ? 'jlmc-course-button is-start' : 'jlmc-course-button'}
+                      href={'/my-courses/' + course.slug}
                     >
                       {course.button}
                       <ArrowIcon />
-                    </button>
+                    </Link>
                     <button type="button" aria-label={'More options for ' + course.title}>⋮</button>
                   </div>
                 </article>
@@ -509,7 +504,7 @@ export default function MyCoursesClient() {
         <nav className="jlmc-bottom-nav" aria-label="Mobile navigation">
           <Link href="/student-dashboard"><HomeIcon /><span>Home</span></Link>
           <Link className="is-active" href="/my-courses"><BookIcon /><span>My Courses</span></Link>
-          <Link href="#games"><GameIcon /><span>Games</span></Link>
+          <Link href="/games"><GameIcon /><span>Games</span></Link>
           <Link href="#progress"><ProgressIcon /><span>Progress</span></Link>
           <Link href="#more"><MoreIcon /><span>More</span></Link>
         </nav>

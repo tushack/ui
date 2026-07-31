@@ -49,3 +49,11 @@
 }
 
 /* JL_STUDENT_SIDEBAR_ICON_PATCH_END */
+
+/* JL_STUDENT_SIDEBAR_FIX_START */
+.sd-side-nav a > span { color:#244589!important; font-size:0!important; }
+.sd-side-nav a > span svg { width:21px!important; height:21px!important; display:block!important; fill:none!important; stroke:currentColor!important; stroke-width:1.8!important; stroke-linecap:round!important; stroke-linejoin:round!important; }
+.sd-side-nav a.active,.sd-side-nav a:hover,.sd-side-nav a.active>span,.sd-side-nav a:hover>span { color:#0b55f5!important; }
+.sd-child-card button { display:inline-flex!important; align-items:center!important; justify-content:center!important; gap:8px!important; white-space:nowrap!important; }
+.sd-child-card button span { display:inline-flex!important; align-items:center!important; margin:0!important; line-height:1!important; }
+/* JL_STUDENT_SIDEBAR_FIX_END */

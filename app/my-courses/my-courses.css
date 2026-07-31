@@ -1347,3 +1347,16 @@ body.jlmc-scroll-page {
 }
 
 /* JL_MY_COURSES_EXACT_ICONS_PATCH_END */
+
+/* JL_MY_COURSE_BUTTON_FIX_START */
+.jlmc-course-actions>.jlmc-course-button { min-width:110px!important; min-height:41px!important; display:inline-flex!important; align-items:center!important; justify-content:center!important; gap:8px!important; padding:0 15px!important; border:0!important; border-radius:9px!important; color:#fff!important; background:#0b55f5!important; font-size:10.5px!important; line-height:1!important; font-weight:600!important; box-shadow:0 9px 18px rgba(11,85,245,.18)!important; cursor:pointer!important; }
+.jlmc-course-actions>.jlmc-course-button:hover,.jlmc-course-actions>.jlmc-course-button:focus-visible { color:#fff!important; background:#073fd0!important; outline:none!important; }
+.jlmc-course-actions>.jlmc-course-button.is-start { color:#0b55f5!important; background:#edf2ff!important; box-shadow:none!important; }
+.jlmc-course-actions>.jlmc-course-button.is-start:hover,.jlmc-course-actions>.jlmc-course-button.is-start:focus-visible { color:#073fd0!important; background:#e2eaff!important; }
+.jlmc-course-actions>.jlmc-course-button svg { width:16px!important; height:16px!important; flex:0 0 16px!important; fill:none!important; stroke:currentColor!important; stroke-width:1.8!important; }
+.jlmc-course-actions>button:not(.jlmc-course-button) { width:34px!important; height:41px!important; display:grid!important; place-items:center!important; padding:0!important; border:0!important; border-radius:8px!important; color:#17224f!important; background:transparent!important; font-size:22px!important; cursor:pointer!important; }
+.jlmc-course-actions>button:not(.jlmc-course-button):hover,.jlmc-course-actions>button:not(.jlmc-course-button):focus-visible { color:#0b55f5!important; background:#f1f5ff!important; outline:none!important; }
+.jlmc-side-nav a>span { color:#244589!important; font-size:0!important; }
+.jlmc-side-nav a>span svg { width:21px!important; height:21px!important; display:block!important; fill:none!important; stroke:currentColor!important; stroke-width:1.8!important; stroke-linecap:round!important; stroke-linejoin:round!important; }
+.jlmc-side-nav a.is-active,.jlmc-side-nav a:hover,.jlmc-side-nav a.is-active>span,.jlmc-side-nav a:hover>span { color:#0b55f5!important; }
+/* JL_MY_COURSE_BUTTON_FIX_END */

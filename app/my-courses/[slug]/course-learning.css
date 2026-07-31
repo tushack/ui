@@ -1,0 +1,1233 @@
+:root {
+  --jlcl-blue: #0b55f5;
+  --jlcl-blue-dark: #073fd0;
+  --jlcl-navy: #10194d;
+  --jlcl-muted: #68759a;
+  --jlcl-line: #dfe6f2;
+}
+
+html.jlcl-scroll-page,
+body.jlcl-scroll-page {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+body.jlcl-scroll-page {
+  margin: 0;
+  background: #f6f8fc;
+}
+
+.jlcl-page,
+.jlcl-page * {
+  box-sizing: border-box;
+}
+
+.jlcl-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  color: var(--jlcl-navy);
+  background:
+    radial-gradient(circle at 94% 8%, rgba(110, 146, 255, 0.1), transparent 28%),
+    #f7f9fd;
+  font-family:
+    Nunito,
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.jlcl-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.jlcl-page button,
+.jlcl-page input,
+.jlcl-page textarea {
+  font: inherit;
+}
+
+.jlcl-sidebar {
+  width: 260px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  border-right: 1px solid #e3e9f2;
+  background: #fff;
+}
+
+.jlcl-sidebar-inner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 23px 14px 17px;
+}
+
+.jlcl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 13px 20px;
+  color: var(--jlcl-blue);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.jlcl-brand img {
+  width: 35px;
+  height: auto;
+}
+
+.jlcl-side-nav {
+  display: grid;
+  gap: 6px;
+}
+
+.jlcl-side-nav a {
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 9px;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 11px;
+  color: #263d74;
+  font-size: 12.5px;
+}
+
+.jlcl-side-nav a > span {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: #244589;
+}
+
+.jlcl-side-nav svg {
+  width: 21px;
+  height: 21px;
+}
+
+.jlcl-side-nav a b {
+  font-weight: 500;
+}
+
+.jlcl-side-nav a.is-active,
+.jlcl-side-nav a:hover {
+  color: var(--jlcl-blue);
+  background: #edf3ff;
+}
+
+.jlcl-child-card {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 14px;
+  background: #f3f7ff;
+}
+
+.jlcl-child-card strong,
+.jlcl-child-card span {
+  display: block;
+}
+
+.jlcl-child-card strong {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.jlcl-child-card > div > span {
+  margin-top: 3px;
+  color: #647199;
+  font-size: 10px;
+}
+
+.jlcl-child-card button {
+  grid-column: 1 / -1;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--jlcl-blue);
+  background: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.jlcl-child-card button span,
+.jlcl-child-card button b {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+}
+
+.jlcl-child-card button b {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.jlcl-avatar {
+  width: 41px;
+  height: 41px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #e7edff;
+  border-radius: 50%;
+  background: #deebff;
+  font-size: 27px;
+}
+
+.jlcl-avatar-large {
+  width: 50px;
+  height: 50px;
+  font-size: 31px;
+}
+
+.jlcl-content {
+  min-width: 0;
+}
+
+.jlcl-main {
+  width: min(1120px, calc(100% - 42px));
+  margin: 0 auto;
+  padding-bottom: 28px;
+}
+
+.jlcl-topbar {
+  min-height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.jlcl-title-area nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #55638b;
+  font-size: 11px;
+}
+
+.jlcl-title-area nav a {
+  color: #31426f;
+}
+
+.jlcl-title-area > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.jlcl-title-area > div > a {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  color: #17224f;
+}
+
+.jlcl-title-area svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jlcl-title-area h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.jlcl-status {
+  min-height: 25px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px;
+  border-radius: 999px;
+  color: #1d8b36;
+  background: #e2f8e7;
+  font-size: 8.5px;
+  font-weight: 600;
+}
+
+.jlcl-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.jlcl-search {
+  width: min(280px, 25vw);
+  height: 45px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.jlcl-search input {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #d4ddec;
+  border-radius: 12px;
+  outline: none;
+  padding: 0 44px 0 14px;
+  color: #27335e;
+  background: #fff;
+  font-size: 11px;
+}
+
+.jlcl-search input:focus {
+  border-color: #7893ff;
+  box-shadow: 0 0 0 4px rgba(11, 85, 245, 0.08);
+}
+
+.jlcl-search svg {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  right: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.jlcl-bell {
+  width: 41px;
+  height: 41px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 0;
+  color: #15204d;
+  background: transparent;
+}
+
+.jlcl-bell svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jlcl-bell span {
+  width: 18px;
+  height: 18px;
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: #ff3030;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.jlcl-learning-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 292px;
+  gap: 15px;
+  align-items: start;
+}
+
+.jlcl-video-card {
+  min-height: 435px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(230px, 0.78fr) minmax(300px, 1.22fr);
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.jlcl-video-card.mint {
+  background:
+    radial-gradient(circle at 16% 30%, rgba(97, 190, 221, 0.34), transparent 34%),
+    linear-gradient(135deg, #b9e6ee, #e0f8df);
+}
+
+.jlcl-video-card.blue {
+  background:
+    radial-gradient(circle at 16% 30%, rgba(83, 160, 255, 0.32), transparent 34%),
+    linear-gradient(135deg, #cbe8ff, #e9f4ff);
+}
+
+.jlcl-video-card.violet {
+  background:
+    radial-gradient(circle at 16% 30%, rgba(144, 102, 255, 0.28), transparent 34%),
+    linear-gradient(135deg, #ded5ff, #f2edff);
+}
+
+.jlcl-video-card.lavender {
+  background:
+    radial-gradient(circle at 16% 30%, rgba(96, 76, 255, 0.24), transparent 34%),
+    linear-gradient(135deg, #dedaff, #f2f0ff);
+}
+
+.jlcl-video-card.sky {
+  background:
+    radial-gradient(circle at 16% 30%, rgba(58, 180, 255, 0.25), transparent 34%),
+    linear-gradient(135deg, #d7f3ff, #eefaff);
+}
+
+.jlcl-video-copy {
+  position: relative;
+  z-index: 4;
+  align-self: center;
+  padding: 35px 0 60px 42px;
+}
+
+.jlcl-video-copy > span {
+  display: inline-flex;
+  min-height: 33px;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: #fff;
+  background: #079542;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.jlcl-video-copy h2 {
+  margin: 27px 0 0;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.jlcl-video-copy p {
+  max-width: 245px;
+  margin: 19px 0 0;
+  color: #19355d;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.jlcl-video-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-bottom: 40px;
+}
+
+.jlcl-main-character {
+  position: relative;
+  z-index: 3;
+  font-size: 150px;
+  filter: drop-shadow(0 22px 18px rgba(31, 60, 89, 0.17));
+}
+
+.jlcl-puzzle {
+  position: absolute;
+  z-index: 2;
+  font-size: 76px;
+  filter: drop-shadow(0 12px 12px rgba(44, 57, 104, 0.14));
+}
+
+.jlcl-puzzle-one {
+  right: 11%;
+  top: 25%;
+  color: #42b9e8;
+}
+
+.jlcl-puzzle-two {
+  right: 20%;
+  bottom: 24%;
+  color: #ffae25;
+}
+
+.jlcl-puzzle-three {
+  right: 5%;
+  bottom: 21%;
+  color: #8359de;
+}
+
+.jlcl-center-play {
+  display: none;
+}
+
+.jlcl-player-controls {
+  height: 51px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 17px;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(6, 24, 26, 0.78), #071e20);
+}
+
+.jlcl-player-controls button {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background: transparent;
+}
+
+.jlcl-player-controls button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.jlcl-player-controls > span {
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.jlcl-player-controls > i {
+  height: 4px;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.jlcl-player-controls > i::before {
+  content: "";
+  width: 35%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: #fff;
+}
+
+.jlcl-lessons-panel {
+  overflow: hidden;
+  border: 1px solid #e0e6f1;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.jlcl-lessons-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 16px 13px;
+}
+
+.jlcl-lessons-heading h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.jlcl-lessons-heading span {
+  color: #4f5d85;
+  font-size: 9.5px;
+}
+
+.jlcl-lessons-panel ol,
+.jlcl-mobile-lessons ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jlcl-lessons-panel li,
+.jlcl-mobile-lessons li {
+  min-height: 39px;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 37px 22px;
+  align-items: center;
+  padding: 0 12px;
+  border-top: 1px solid #edf0f5;
+  color: #29355f;
+  font-size: 9.5px;
+}
+
+.jlcl-lessons-panel li b,
+.jlcl-mobile-lessons li b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.jlcl-lessons-panel li small,
+.jlcl-mobile-lessons li small {
+  justify-self: end;
+  color: #51608a;
+  font-size: 8.5px;
+}
+
+.jlcl-lessons-panel li i,
+.jlcl-mobile-lessons li i {
+  justify-self: end;
+  font-style: normal;
+}
+
+.jlcl-lessons-panel li.done i,
+.jlcl-mobile-lessons li.done i {
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #25b43e;
+  font-size: 9px;
+}
+
+.jlcl-lessons-panel li.current,
+.jlcl-mobile-lessons li.current {
+  color: var(--jlcl-blue);
+  background: #f0f3ff;
+}
+
+.jlcl-lessons-panel li.current b,
+.jlcl-mobile-lessons li.current b {
+  font-weight: 600;
+}
+
+.jlcl-more-lessons {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border: 0;
+  border-top: 1px solid #e9edf4;
+  color: #1d2854;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.jlcl-tabs {
+  display: flex;
+  gap: 17px;
+  margin-top: 19px;
+  border-bottom: 1px solid #e1e7f1;
+}
+
+.jlcl-tabs button {
+  min-width: 92px;
+  min-height: 45px;
+  position: relative;
+  border: 0;
+  color: #58658a;
+  background: transparent;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.jlcl-tabs button.is-active {
+  color: var(--jlcl-blue);
+}
+
+.jlcl-tabs button.is-active::after {
+  content: "";
+  height: 2px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  background: var(--jlcl-blue);
+}
+
+.jlcl-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px;
+  gap: 28px;
+  align-items: center;
+  min-height: 127px;
+  padding: 20px 12px;
+  border-bottom: 1px solid #e4e9f2;
+}
+
+.jlcl-about h2,
+.jlcl-mobile-about h2,
+.jlcl-notes h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.jlcl-about p,
+.jlcl-mobile-about p {
+  max-width: 560px;
+  margin: 10px 0 0;
+  color: #55638a;
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
+.jlcl-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+}
+
+.jlcl-metrics article,
+.jlcl-mobile-metrics article {
+  min-height: 70px;
+  display: grid;
+  grid-template-columns: 27px 1fr;
+  align-content: center;
+  column-gap: 8px;
+  padding: 11px;
+  border-radius: 10px;
+  background: #f7f9fe;
+}
+
+.jlcl-metrics b,
+.jlcl-mobile-metrics b {
+  grid-row: 1 / 3;
+  align-self: center;
+  color: var(--jlcl-blue);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.jlcl-metrics strong,
+.jlcl-mobile-metrics strong {
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.jlcl-metrics span,
+.jlcl-mobile-metrics span {
+  margin-top: 3px;
+  color: #667398;
+  font-size: 8px;
+}
+
+.jlcl-notes {
+  padding: 20px 12px;
+}
+
+.jlcl-notes textarea {
+  width: 100%;
+  min-height: 110px;
+  margin-top: 10px;
+  resize: vertical;
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  outline: none;
+  padding: 12px;
+  color: #26325d;
+  background: #fff;
+  font-size: 10.5px;
+}
+
+.jlcl-notes button {
+  min-height: 36px;
+  margin-top: 9px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--jlcl-blue);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.jlcl-games {
+  padding-top: 24px;
+}
+
+.jlcl-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 15px;
+}
+
+.jlcl-section-heading h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.jlcl-section-heading a {
+  color: var(--jlcl-blue);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.jlcl-game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.jlcl-game-card {
+  overflow: hidden;
+  border: 1px solid #dce4f1;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.jlcl-game-art {
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #eef6ff, #f9fbff);
+}
+
+.jlcl-game-art.blocks {
+  background: linear-gradient(145deg, #e5efff, #f7f4ff);
+}
+
+.jlcl-game-art.connect {
+  background: linear-gradient(145deg, #f4f1ff, #fff5f8);
+}
+
+.jlcl-game-art.detective {
+  background: linear-gradient(145deg, #fff6e8, #eaf8ff);
+}
+
+.jlcl-game-art.math {
+  background: linear-gradient(145deg, #ebf6ff, #f5f8ff);
+}
+
+.jlcl-game-art b {
+  font-size: 72px;
+  filter: drop-shadow(0 13px 12px rgba(38, 53, 104, 0.14));
+}
+
+.jlcl-game-copy {
+  padding: 12px;
+}
+
+.jlcl-game-copy > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jlcl-game-copy h3 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.jlcl-game-copy > div > span {
+  padding: 4px 6px;
+  border-radius: 999px;
+  color: #4e5681;
+  background: #f0f1f8;
+  font-size: 7px;
+}
+
+.jlcl-game-copy p {
+  margin: 4px 0 0;
+  color: #5f6c92;
+  font-size: 9px;
+}
+
+.jlcl-game-copy > strong {
+  display: block;
+  margin-top: 6px;
+  color: #f3ad00;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.jlcl-game-copy button {
+  width: 100%;
+  min-height: 34px;
+  margin-top: 10px;
+  border: 1px solid #9d87ff;
+  border-radius: 7px;
+  color: var(--jlcl-blue);
+  background: #fff;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.jlcl-mobile-header,
+.jlcl-mobile-about,
+.jlcl-mobile-lessons,
+.jlcl-mobile-footer,
+.jlcl-overlay {
+  display: none;
+}
+
+.jlcl-sr-only {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+  .jlcl-page {
+    grid-template-columns: 235px minmax(0, 1fr);
+  }
+
+  .jlcl-sidebar {
+    width: 235px;
+  }
+
+  .jlcl-main {
+    width: min(100% - 30px, 1000px);
+  }
+
+  .jlcl-learning-grid {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+
+  .jlcl-video-card {
+    grid-template-columns: minmax(210px, 0.8fr) minmax(260px, 1.2fr);
+  }
+
+  .jlcl-about {
+    grid-template-columns: minmax(0, 1fr) 390px;
+  }
+}
+
+@media (max-width: 900px) {
+  .jlcl-page {
+    display: block;
+    padding-bottom: 74px;
+    background: #fff;
+  }
+
+  .jlcl-sidebar {
+    display: none;
+  }
+
+  .jlcl-mobile-header {
+    min-height: 65px;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    align-items: center;
+    padding: 0 12px;
+    border-bottom: 1px solid #e7ecf4;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(15px);
+  }
+
+  .jlcl-mobile-header > a,
+  .jlcl-mobile-header > button {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    color: #17224f;
+    background: transparent;
+  }
+
+  .jlcl-mobile-header svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .jlcl-mobile-header h1 {
+    margin: 0;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .jlcl-mobile-header > button {
+    justify-self: end;
+    font-size: 22px;
+  }
+
+  .jlcl-main {
+    width: min(100%, 600px);
+    padding-bottom: 0;
+  }
+
+  .jlcl-topbar {
+    display: none;
+  }
+
+  .jlcl-learning-grid {
+    display: block;
+  }
+
+  .jlcl-learning-grid > div > .jlcl-tabs,
+  .jlcl-learning-grid > div > .jlcl-about,
+  .jlcl-learning-grid > div > .jlcl-notes,
+  .jlcl-lessons-panel {
+    display: none;
+  }
+
+  .jlcl-video-card {
+    min-height: 270px;
+    display: block;
+    border-radius: 0;
+  }
+
+  .jlcl-video-copy {
+    display: none;
+  }
+
+  .jlcl-video-art {
+    height: 270px;
+    padding-bottom: 45px;
+  }
+
+  .jlcl-main-character {
+    font-size: 105px;
+  }
+
+  .jlcl-puzzle {
+    font-size: 55px;
+  }
+
+  .jlcl-center-play {
+    width: 57px;
+    height: 57px;
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    z-index: 8;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    border: 4px solid rgba(255, 255, 255, 0.86);
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(68, 54, 15, 0.62);
+  }
+
+  .jlcl-center-play svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+
+  .jlcl-player-controls {
+    height: 43px;
+    padding-inline: 11px;
+    gap: 8px;
+  }
+
+  .jlcl-player-controls button:nth-of-type(2),
+  .jlcl-player-controls span:nth-of-type(2),
+  .jlcl-player-controls button:nth-last-child(2) {
+    display: none;
+  }
+
+  .jlcl-player-controls > span {
+    font-size: 8.5px;
+  }
+
+  .jlcl-mobile-about {
+    display: block;
+  }
+
+  .jlcl-mobile-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-bottom: 1px solid #e4e9f2;
+  }
+
+  .jlcl-mobile-tabs button {
+    min-height: 45px;
+    position: relative;
+    border: 0;
+    color: #58658a;
+    background: #fff;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .jlcl-mobile-tabs button.is-active {
+    color: var(--jlcl-blue);
+  }
+
+  .jlcl-mobile-tabs button.is-active::after {
+    content: "";
+    height: 2px;
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 0;
+    background: var(--jlcl-blue);
+  }
+
+  .jlcl-mobile-about > section {
+    padding: 22px 17px 10px;
+  }
+
+  .jlcl-mobile-about h2 {
+    font-size: 12px;
+  }
+
+  .jlcl-mobile-about p {
+    margin-top: 9px;
+    font-size: 10.5px;
+  }
+
+  .jlcl-mobile-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 12px 13px 19px;
+    border-bottom: 1px solid #e5eaf2;
+  }
+
+  .jlcl-mobile-metrics article {
+    min-height: 63px;
+    grid-template-columns: 22px 1fr;
+    padding: 9px;
+  }
+
+  .jlcl-mobile-metrics b {
+    font-size: 17px;
+  }
+
+  .jlcl-mobile-metrics strong {
+    font-size: 9.5px;
+  }
+
+  .jlcl-mobile-lessons {
+    display: block;
+    padding: 0 13px 20px;
+  }
+
+  .jlcl-mobile-lessons .jlcl-lessons-heading {
+    padding-inline: 2px;
+  }
+
+  .jlcl-mobile-lessons ol {
+    overflow: hidden;
+    border: 1px solid #e2e7f0;
+    border-radius: 10px;
+  }
+
+  .jlcl-games {
+    display: none;
+  }
+
+  .jlcl-mobile-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: block;
+    padding:
+      11px
+      13px
+      max(11px, env(safe-area-inset-bottom));
+    border-top: 1px solid #e2e8f1;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(15px);
+  }
+
+  .jlcl-mobile-footer button {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 0;
+    border-radius: 9px;
+    color: #fff;
+    background: linear-gradient(135deg, #0b55f5, #6540ee);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .jlcl-mobile-footer svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+}
+
+@media (max-width: 480px) {
+  .jlcl-video-card,
+  .jlcl-video-art {
+    min-height: 245px;
+    height: 245px;
+  }
+
+  .jlcl-main-character {
+    font-size: 93px;
+  }
+
+  .jlcl-puzzle {
+    font-size: 48px;
+  }
+
+  .jlcl-lessons-panel li,
+  .jlcl-mobile-lessons li {
+    grid-template-columns: 19px minmax(0, 1fr) 35px 20px;
+    padding-inline: 10px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jlcl-page *,
+  .jlcl-page *::before,
+  .jlcl-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
