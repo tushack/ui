@@ -2,21 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import StudentSidebar from '../components/StudentSidebar';
 import { useEffect, useState } from 'react';
-
-const navItems = [
-  ['dashboard', 'Dashboard', '/student-dashboard'],
-  ['courses', 'My Courses', '/my-courses'],
-  ['games', 'Games', '/games'],
-  ['practice', 'Practice', '#practice'],
-  ['progress', 'Progress', '#progress'],
-  ['achievements', 'Achievements', '#achievements'],
-  ['certificates', 'Certificates', '#certificates'],
-  ['parent', 'Parent Zone', '/parent-zone'],
-  ['billing', 'Billing & Plans', '#billing'],
-  ['settings', 'Settings', '/settings'],
-  ['support', 'Help & Support', '#support'],
-];
 
 const courses = [
   ['In Progress', 'Logical Thinking', 'Grade 5', 65, 'Continue Lesson 8', '🧠', 'mint'],
@@ -32,29 +19,6 @@ const achievements = [
   ['🎮', 'Game Lover', 'Played 5 games', '+100 XP', 'teal'],
 ];
 
-
-const sidebarPaths = {
-  dashboard: ['M3 11 12 3l9 8', 'M5.5 10v10h13V10', 'M9 20v-6h6v6'],
-  courses: ['M12 3 4.5 6.8v10.4L12 21l7.5-3.8V6.8L12 3Z', 'M12 3v18', 'M4.5 6.8 12 11l7.5-4.2'],
-  games: ['M8 8h8c3.5 0 5.8 2.7 5 6.1l-.7 3c-.5 2.1-3.2 2.7-4.5 1l-1.5-2H9.7l-1.5 2c-1.3 1.7-4 .9-4.5-1l-.7-3C2.2 10.7 4.5 8 8 8Z', 'M7 12v4', 'M5 14h4', 'M16.5 13h.1', 'M19 15h.1'],
-  practice: ['M5 3h10l4 4v14H5V3Z', 'M15 3v5h5', 'M8 12h7', 'M8 16h5', 'm15.5 17.5 3.8-3.8 1 1-3.8 3.8-1.8.8.8-1.8Z'],
-  progress: ['M4 20h16', 'M6 17v-5', 'M10 17V7', 'M14 17V9', 'M18 17V4'],
-  achievements: ['M8 4h8v4a4 4 0 0 1-8 0V4Z', 'M8 6H4v1a5 5 0 0 0 5 5', 'M16 6h4v1a5 5 0 0 1-5 5', 'M12 12v5', 'M8 21h8', 'M9 17h6v4H9Z'],
-  certificates: ['M4 5h16v13H4Z', 'M8 9h8', 'M8 13h5', 'm15.5 17 1.5 4 1.5-2 2 .5-1.5-4'],
-  parent: ['M9 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z', 'M5 20c.7-4.7 3-7 7-7s6.3 2.3 7 7'],
-  billing: ['M3.5 6h17v13h-17Z', 'M3.5 10h17', 'M7 15h4', 'M8 6V4h8v2'],
-  settings: ['M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z', 'M12 3v2', 'M12 19v2', 'M3 12h2', 'M19 12h2', 'm5.6 5.6 1.4 1.4', 'm17 17 1.4 1.4', 'm18.4 5.6-1.4 1.4', 'M7 17l-1.4 1.4'],
-  support: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z', 'M9.8 9a2.4 2.4 0 1 1 3.7 2c-1 .7-1.5 1.2-1.5 2.5', 'M12 17h.1'],
-};
-
-function SidebarIcon({ name }) {
-  const paths = sidebarPaths[name] || sidebarPaths.support;
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      {paths.map((d, index) => <path d={d} key={index} />)}
-    </svg>
-  );
-}
 
 function Icon({ type }) {
   if (type === 'search') return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>;
@@ -86,28 +50,16 @@ export default function StudentDashboard() {
 
   return (
     <main className="sd-page" id="dashboard">
-      <aside className={menuOpen ? 'sd-sidebar open' : 'sd-sidebar'}>
-        <div className="sd-sidebar-inner">
-          <Link className="sd-brand" href="/student-dashboard">
-            <Image src="/assets/juniorlabs-jl-logo.png" alt="" width={44} height={38} priority />
-            <span>JuniorLabs</span>
-          </Link>
-
-          <nav className="sd-side-nav" aria-label="Student dashboard navigation">
-            {navItems.map((item, index) => (
-              <Link className={index === 0 ? 'active' : ''} href={item[2]} key={item[1]} onClick={() => setMenuOpen(false)}>
-                <span aria-hidden="true"><SidebarIcon name={item[0]} /></span><b>{item[1]}</b>
-              </Link>
-            ))}
-          </nav>
-
-          <section className="sd-child-card">
-            <div className="sd-avatar large" aria-hidden="true">👦</div>
-            <div><strong>Arjun Sharma</strong><span>Grade 5</span></div>
-            <button type="button">Switch Child <span aria-hidden="true">⇄</span></button>
-          </section>
-        </div>
-      </aside>
+      <StudentSidebar
+        prefix="sd"
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        openClass="open"
+        activeClass="active"
+        navClass="sd-side-nav"
+        childClass="sd-child-card"
+        avatarClass="sd-avatar large"
+      />
 
       {menuOpen ? <button className="sd-overlay" type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)} /> : null}
 
@@ -169,9 +121,9 @@ export default function StudentDashboard() {
                 <article className="sd-course" key={course[1]}>
                   <div className={'sd-course-art ' + course[6]}><span className={course[0] === 'Not Started' ? 'sd-status neutral' : 'sd-status'}>{course[0]}</span><b>{course[5]}</b></div>
                   <div className="sd-course-info">
-                    <h3>{course[1]}</h3><p>{course[2]}</p>
+                    <Link className="sd-course-title-link" href={'/course/' + course[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}><h3>{course[1]}</h3></Link><p>{course[2]}</p>
                     <div className="sd-course-progress"><span><i style={{ width: course[3] + '%' }} /></span><strong>{course[3]}%</strong></div>
-                    <Link className={course[3] === 0 ? 'sd-course-button start' : 'sd-course-button'} href="#courses">{course[4]} {course[3] > 0 ? <Icon type="arrow"/> : null}</Link>
+                    <Link className={course[3] === 0 ? 'sd-course-button start' : 'sd-course-button'} href={'/course/' + course[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}>{course[4]} {course[3] > 0 ? <Icon type="arrow"/> : null}</Link>
                   </div>
                 </article>
               ))}
@@ -197,7 +149,7 @@ export default function StudentDashboard() {
         <nav className="sd-bottom-nav" aria-label="Mobile dashboard navigation">
           <Link className="active" href="#dashboard"><Icon type="home"/><span>Home</span></Link>
           <Link href="/my-courses"><Icon type="book"/><span>My Courses</span></Link>
-          <Link href="/games"><Icon type="game"/><span>Games</span></Link>
+          <Link href="/games"><Icon type="game"/><span>Practice</span></Link>
           <Link href="#progress"><Icon type="progress"/><span>Progress</span></Link>
           <Link href="#more"><Icon type="more"/><span>More</span></Link>
         </nav>

@@ -2,29 +2,14 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import StudentSidebar from '../components/StudentSidebar';
 import { useEffect, useState } from 'react';
-
-const sidebarItems = [
-  ['dashboard', 'Dashboard', '/student-dashboard'],
-  ['courses', 'My Courses', '/my-courses'],
-  ['games', 'Games', '/games'],
-  ['practice', 'Practice', '#practice'],
-  ['progress', 'Progress', '#progress'],
-  ['achievements', 'Achievements', '#achievements'],
-  ['certificates', 'Certificates', '#certificates'],
-  ['parent', 'Parent Zone', '/parent-zone'],
-  ['billing', 'Billing & Plans', '#billing'],
-  ['settings', 'Settings', '/settings'],
-  ['support', 'Help & Support', '#support'],
-];
 
 const settingsItems = [
   ['profile', 'Profile Settings'],
-  ['notifications', 'Notifications'],
   ['password', 'Change Password'],
   ['disable', 'Disable Account'],
   ['children', 'Select Child / Add Account'],
-  ['about', 'About JuniorLabs'],
 ];
 
 const childProfiles = [
@@ -366,43 +351,20 @@ export default function SettingsClient() {
 
   return (
     <main className="jls-page">
-      <aside className={sidebarOpen ? 'jls-sidebar is-open' : 'jls-sidebar'}>
-        <div className="jls-sidebar-inner">
-          <Link className="jls-brand" href="/student-dashboard">
-            <Image src="/assets/juniorlabs-jl-logo.png" alt="" width={42} height={36} priority />
-            <span>JuniorLabs</span>
-          </Link>
-
-          <nav className="jls-side-nav" aria-label="Student navigation">
-            {sidebarItems.map((item) => (
-              <Link
-                className={item[1] === 'Settings' ? 'is-active' : ''}
-                href={item[2]}
-                key={item[1]}
-                onClick={() => setSidebarOpen(false)}
-              >
-                <span aria-hidden="true"><Icon name={item[0]} /></span>
-                <b>{item[1]}</b>
-              </Link>
-            ))}
-          </nav>
-
-          <section className="jls-child-card">
-            <div className="jls-avatar large" aria-hidden="true">👦</div>
-            <div><strong>Arjun Sharma</strong><span>Grade 5</span></div>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveSection('children');
-                setSidebarOpen(false);
-              }}
-            >
-              <span aria-hidden="true">⇄</span>
-              Switch Child
-            </button>
-          </section>
-        </div>
-      </aside>
+      <StudentSidebar
+        prefix="jls"
+        open={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        openClass="is-open"
+        activeClass="is-active"
+        navClass="jls-side-nav"
+        childClass="jls-child-card"
+        avatarClass="jls-avatar large"
+        onSwitchChild={() => {
+          setActiveSection('children');
+          setSidebarOpen(false);
+        }}
+      />
 
       {sidebarOpen ? (
         <button className="jls-overlay" type="button" aria-label="Close navigation" onClick={() => setSidebarOpen(false)} />
@@ -495,24 +457,7 @@ export default function SettingsClient() {
                 </form>
               ) : null}
 
-              {activeSection === 'notifications' ? (
-                <section className="jls-simple">
-                  <h2>Notifications</h2>
-                  <p>Choose which learning and account updates you receive.</p>
-
-                  {[
-                    ['Lesson reminders', 'Get reminders before scheduled lessons.'],
-                    ['Progress updates', 'Receive weekly progress summaries.'],
-                    ['Achievement alerts', 'Celebrate badges and milestones instantly.'],
-                    ['Parent updates', 'Send important account updates to the parent email.'],
-                  ].map((item, index) => (
-                    <label className="jls-toggle" key={item[0]}>
-                      <div><strong>{item[0]}</strong><span>{item[1]}</span></div>
-                      <input type="checkbox" defaultChecked={index !== 3} />
-                    </label>
-                  ))}
-                </section>
-              ) : null}
+          
 
               {activeSection === 'password' ? (
                 <form
@@ -1004,16 +949,6 @@ export default function SettingsClient() {
                 )
               ) : null}
 
-              {activeSection === 'about' ? (
-                <section className="jls-simple">
-                  <h2>About JuniorLabs</h2>
-                  <p>JuniorLabs helps children build future-ready skills through safe and interactive learning.</p>
-                  <dl className="jls-about">
-                    <div><dt>App Version</dt><dd>2.1.0</dd></div>
-                    <div><dt>Last Updated</dt><dd>July 2026</dd></div>
-                  </dl>
-                </section>
-              ) : null}
             </section>
 
             <aside className="jls-help-column">

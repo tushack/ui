@@ -1,0 +1,1009 @@
+:root {
+  --jlcert-sidebar-width: 308px;
+  --jlcert-topbar-height: 90px;
+  --jlcert-purple: #5d35e7;
+  --jlcert-purple-2: #6a3df0;
+  --jlcert-navy: #121a3e;
+  --jlcert-copy: #5f6c8e;
+  --jlcert-line: #e5e8f0;
+  --jlcert-bg: #f8f9fc;
+}
+
+html.jlcert-scroll-root,
+body.jlcert-scroll-root {
+  width: 100% !important;
+  min-height: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+}
+
+body.jlcert-scroll-root {
+  margin: 0 !important;
+  background: var(--jlcert-bg) !important;
+}
+
+.jlcert-page,
+.jlcert-page * {
+  box-sizing: border-box;
+}
+
+.jlcert-page {
+  width: 100%;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: var(--jlcert-sidebar-width) minmax(0, 1fr);
+  color: var(--jlcert-navy);
+  background:
+    radial-gradient(circle at 88% 10%, rgba(121, 98, 240, .04), transparent 28%),
+    var(--jlcert-bg);
+  font-family:
+    Inter,
+    Nunito,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.jlcert-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.jlcert-page button,
+.jlcert-page input {
+  font: inherit;
+}
+
+/* Shared sidebar styling for this prefix */
+.jlcert-sidebar {
+  width: var(--jlcert-sidebar-width);
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  border-right: 1px solid #e4e7ef;
+  background: #fff;
+}
+
+.jlcert-sidebar-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 19px 18px;
+  overflow: hidden;
+}
+
+.jlcert-brand {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 18px;
+  color: #4f33dc;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.jlcert-brand img {
+  width: 42px;
+  height: auto;
+}
+
+.jlcert-side-nav {
+  display: grid;
+  gap: 8px;
+}
+
+.jlcert-side-nav a {
+  min-height: 54px;
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr);
+  gap: 13px;
+  align-items: center;
+  padding: 0 18px;
+  border-radius: 10px;
+  color: #334263;
+  font-size: 14px;
+}
+
+.jlcert-side-nav a > span {
+  width: 21px;
+  height: 21px;
+}
+
+.jlcert-side-nav svg {
+  width: 100%;
+  height: 100%;
+}
+
+.jlcert-side-nav a b {
+  font-weight: 500;
+}
+
+.jlcert-side-nav a.is-active {
+  color: #5936df;
+  background: linear-gradient(90deg, #f2efff, #f8f6ff);
+}
+
+.jlcert-side-nav a.is-active b {
+  font-weight: 600;
+}
+
+.jlcert-child-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 11px;
+  align-items: center;
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f8f8ff, #f3f1fb);
+}
+
+.jlcert-sidebar-avatar {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #5034d6;
+  background: #eeeaff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.jlcert-child-card strong,
+.jlcert-child-card span {
+  display: block;
+}
+
+.jlcert-child-card strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.jlcert-child-card span {
+  margin-top: 4px;
+  color: #667393;
+  font-size: 11px;
+}
+
+.jlcert-child-card button {
+  grid-column: 1 / -1;
+  min-height: 45px;
+  margin-top: 4px;
+  border: 1px solid #dfe3ef;
+  border-radius: 9px;
+  color: #5b3cdf;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Right content */
+.jlcert-content {
+  min-width: 0;
+  min-height: 100dvh;
+}
+
+.jlcert-topbar {
+  min-height: var(--jlcert-topbar-height);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 12px 34px;
+  border-bottom: 1px solid #e5e8ef;
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(14px);
+}
+
+.jlcert-search {
+  width: min(490px, 46vw);
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 20px;
+  gap: 10px;
+  align-items: center;
+  justify-self: center;
+  padding: 0 16px;
+  border: 1px solid #dbe0eb;
+  border-radius: 12px;
+  color: #324063;
+  background: #fff;
+}
+
+.jlcert-search input {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #2e3a5f;
+  background: transparent;
+  font-size: 13px;
+}
+
+.jlcert-search input::placeholder {
+  color: #687493;
+}
+
+.jlcert-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.jlcert-notification {
+  width: 40px;
+  height: 40px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 0;
+  color: #26345a;
+  background: transparent;
+}
+
+.jlcert-notification > span {
+  width: 17px;
+  height: 17px;
+  position: absolute;
+  right: 1px;
+  top: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #ed334d;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.jlcert-profile {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #b1700b;
+  background: #f6f0ff;
+}
+
+.jlcert-profile > span {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffe6b8;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.jlcert-mobile-brand {
+  display: none;
+}
+
+.jlcert-workspace {
+  width: min(1120px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 34px 0 46px;
+}
+
+.jlcert-heading h1 {
+  margin: 0;
+  font-size: clamp(31px, 2.7vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+
+.jlcert-heading p {
+  margin: 10px 0 0;
+  color: #536184;
+  font-size: 15px;
+}
+
+.jlcert-tabs {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.jlcert-tabs button {
+  min-width: 132px;
+  min-height: 42px;
+  padding: 0 20px;
+  border: 1px solid #dfe3ec;
+  border-radius: 8px;
+  color: #56617e;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.jlcert-tabs button.is-active {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(135deg, #6840e8, #5528db);
+  box-shadow: 0 8px 18px rgba(93, 53, 231, .14);
+}
+
+.jlcert-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.jlcert-card {
+  min-height: 174px;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 255px;
+  gap: 30px;
+  align-items: center;
+  padding: 12px 16px 12px 12px;
+  border: 1px solid #e4e7ee;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 15px rgba(25, 36, 72, .035);
+}
+
+.jlcert-artwork {
+  width: 100%;
+  height: 148px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #e7e7e7;
+  border-radius: 6px;
+  color: #182244;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,.99), rgba(250,250,247,.98));
+}
+
+.jlcert-artwork.green {
+  --cert-color: #17633b;
+  --cert-light: #dcebdd;
+}
+
+.jlcert-artwork.blue {
+  --cert-color: #164f8f;
+  --cert-light: #dce9f7;
+}
+
+.jlcert-artwork.purple {
+  --cert-color: #663086;
+  --cert-light: #eadff0;
+}
+
+.jlcert-artwork.orange {
+  --cert-color: #e79019;
+  --cert-light: #fae8c8;
+}
+
+.jlcert-corner {
+  width: 92px;
+  height: 92px;
+  position: absolute;
+  background: var(--cert-color);
+  transform: rotate(45deg);
+}
+
+.jlcert-corner.top-left {
+  left: -58px;
+  top: -58px;
+}
+
+.jlcert-corner.bottom-right {
+  right: -58px;
+  bottom: -58px;
+}
+
+.jlcert-certificate-medal {
+  width: 31px;
+  height: 31px;
+  position: absolute;
+  right: 20px;
+  top: 13px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid var(--cert-color);
+  color: var(--cert-color);
+  background: var(--cert-light);
+}
+
+.jlcert-certificate-medal > span {
+  font-size: 6px;
+  font-weight: 600;
+}
+
+.jlcert-artwork > strong {
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: .02em;
+  font-weight: 600;
+}
+
+.jlcert-artwork > small {
+  margin-top: 2px;
+  font-size: 5px;
+  letter-spacing: .03em;
+}
+
+.jlcert-artwork > em {
+  margin-top: 10px;
+  color: #737b8e;
+  font-size: 5px;
+  font-style: normal;
+}
+
+.jlcert-artwork > b {
+  margin-top: 3px;
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.jlcert-artwork > p {
+  margin: 8px 0 0;
+  color: #7a8291;
+  font-size: 4.7px;
+}
+
+.jlcert-artwork > h3 {
+  margin: 3px 0 0;
+  color: var(--cert-color);
+  font-size: 7px;
+  font-weight: 500;
+}
+
+.jlcert-mini-brand {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 11px;
+  color: #173f8f;
+}
+
+.jlcert-mini-brand > span {
+  font-size: 7px;
+  font-weight: 600;
+}
+
+.jlcert-mini-brand > b {
+  font-size: 5.5px;
+  font-weight: 600;
+}
+
+.jlcert-card-copy {
+  min-width: 0;
+}
+
+.jlcert-card-copy h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.jlcert-status {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 15px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: #16823c;
+  background: #e0f5e6;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.jlcert-card-copy p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 17px 0 0;
+  color: #626f91;
+  font-size: 13px;
+}
+
+.jlcert-card-copy p svg {
+  color: #687695;
+}
+
+.jlcert-card-action {
+  min-height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 24px;
+  border-left: 1px solid #e4e7ee;
+}
+
+.jlcert-card-action button {
+  min-width: 190px;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 18px;
+  border: 1px solid #6947ea;
+  border-radius: 8px;
+  color: #5d38df;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.jlcert-card-action button:hover {
+  background: #f7f4ff;
+}
+
+.jlcert-empty {
+  min-height: 330px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  margin-top: 24px;
+  padding: 30px;
+  border: 1px solid #e3e6ee;
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+}
+
+.jlcert-empty > span {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: #6842e7;
+  background: #f1edff;
+}
+
+.jlcert-empty h2 {
+  margin: 14px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.jlcert-empty p {
+  max-width: 420px;
+  margin: 8px auto 0;
+  color: #6c7794;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Review modal */
+.jlcert-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(17, 24, 51, .42);
+  backdrop-filter: blur(5px);
+}
+
+.jlcert-modal {
+  width: min(720px, 100%);
+  padding: 18px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(12, 18, 43, .24);
+}
+
+.jlcert-modal > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.jlcert-modal > header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.jlcert-modal > header p {
+  margin: 5px 0 0;
+  color: #6b7591;
+  font-size: 12px;
+}
+
+.jlcert-modal > header button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e1e4eb;
+  border-radius: 10px;
+  color: #34405e;
+  background: #fff;
+  cursor: pointer;
+}
+
+.jlcert-artwork.is-large {
+  height: 390px;
+}
+
+.jlcert-artwork.is-large > strong {
+  font-size: 31px;
+}
+
+.jlcert-artwork.is-large > small {
+  font-size: 11px;
+}
+
+.jlcert-artwork.is-large > em {
+  margin-top: 28px;
+  font-size: 10px;
+}
+
+.jlcert-artwork.is-large > b {
+  font-size: 18px;
+}
+
+.jlcert-artwork.is-large > p {
+  margin-top: 20px;
+  font-size: 10px;
+}
+
+.jlcert-artwork.is-large > h3 {
+  font-size: 16px;
+}
+
+.jlcert-artwork.is-large .jlcert-mini-brand {
+  margin-top: 24px;
+}
+
+.jlcert-artwork.is-large .jlcert-mini-brand > span {
+  font-size: 16px;
+}
+
+.jlcert-artwork.is-large .jlcert-mini-brand > b {
+  font-size: 12px;
+}
+
+.jlcert-artwork.is-large .jlcert-certificate-medal {
+  width: 70px;
+  height: 70px;
+  right: 45px;
+  top: 35px;
+}
+
+.jlcert-artwork.is-large .jlcert-certificate-medal > span {
+  font-size: 11px;
+}
+
+/* 110% zoom / medium desktop */
+@media (max-width: 1360px) {
+  :root {
+    --jlcert-sidebar-width: 260px;
+  }
+
+  .jlcert-workspace {
+    width: min(1050px, calc(100% - 40px));
+  }
+
+  .jlcert-card {
+    grid-template-columns: 210px minmax(0, 1fr) 215px;
+    gap: 22px;
+  }
+
+  .jlcert-card-action button {
+    min-width: 168px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .jlcert-page {
+    display: block;
+  }
+
+  .jlcert-sidebar {
+    width: min(290px, 86vw);
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 120;
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+    box-shadow: 18px 0 45px rgba(22, 31, 66, .16);
+  }
+
+  .jlcert-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .jlcert-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    border: 0;
+    background: rgba(18, 26, 60, .36);
+  }
+
+  .jlcert-topbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 14px;
+    padding-inline: 18px;
+  }
+
+  .jlcert-mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .jlcert-mobile-brand > button {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    color: #2e3c60;
+    background: transparent;
+  }
+
+  .jlcert-mobile-brand > a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #5133da;
+  }
+
+  .jlcert-mobile-brand > a span,
+  .jlcert-mobile-brand > a b {
+    font-weight: 600;
+  }
+
+  .jlcert-mobile-brand > a span {
+    font-size: 13px;
+  }
+
+  .jlcert-mobile-brand > a b {
+    font-size: 15px;
+  }
+
+  .jlcert-search {
+    width: min(440px, 100%);
+  }
+
+  .jlcert-workspace {
+    width: min(900px, calc(100% - 32px));
+  }
+}
+
+@media (max-width: 800px) {
+  .jlcert-topbar {
+    min-height: 68px;
+    grid-template-columns: auto 1fr auto;
+    padding: 8px 12px;
+  }
+
+  .jlcert-mobile-brand > a b {
+    display: none;
+  }
+
+  .jlcert-search {
+    min-height: 42px;
+  }
+
+  .jlcert-search > svg:first-child {
+    display: none;
+  }
+
+  .jlcert-search {
+    grid-template-columns: minmax(0, 1fr) 18px;
+  }
+
+  .jlcert-actions {
+    gap: 6px;
+  }
+
+  .jlcert-profile {
+    width: 40px;
+    height: 40px;
+  }
+
+  .jlcert-profile > span {
+    width: 34px;
+    height: 34px;
+  }
+
+  .jlcert-workspace {
+    width: min(680px, calc(100% - 24px));
+    padding-top: 24px;
+  }
+
+  .jlcert-heading h1 {
+    font-size: 29px;
+  }
+
+  .jlcert-heading p {
+    font-size: 13px;
+  }
+
+  .jlcert-tabs {
+    gap: 8px;
+    margin-top: 22px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 3px;
+    scrollbar-width: none;
+  }
+
+  .jlcert-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jlcert-tabs button {
+    min-width: max-content;
+    min-height: 40px;
+  }
+
+  .jlcert-card {
+    grid-template-columns: 155px minmax(0, 1fr);
+    gap: 16px;
+    min-height: 145px;
+    padding: 10px;
+  }
+
+  .jlcert-artwork {
+    height: 122px;
+  }
+
+  .jlcert-card-copy h2 {
+    font-size: 17px;
+  }
+
+  .jlcert-status {
+    min-height: 26px;
+    margin-top: 10px;
+    padding-inline: 11px;
+    font-size: 10px;
+  }
+
+  .jlcert-card-copy p {
+    margin-top: 11px;
+    font-size: 11px;
+  }
+
+  .jlcert-card-action {
+    grid-column: 1 / -1;
+    min-height: auto;
+    justify-content: flex-end;
+    padding: 9px 0 0;
+    border-left: 0;
+    border-top: 1px solid #e7e9ef;
+  }
+
+  .jlcert-card-action button {
+    min-width: 155px;
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 520px) {
+  .jlcert-search input {
+    font-size: 11px;
+  }
+
+  .jlcert-workspace {
+    width: calc(100% - 18px);
+  }
+
+  .jlcert-card {
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 11px;
+    border-radius: 12px;
+  }
+
+  .jlcert-artwork {
+    height: 100px;
+  }
+
+  .jlcert-artwork > strong {
+    font-size: 9px;
+  }
+
+  .jlcert-artwork > small {
+    font-size: 4px;
+  }
+
+  .jlcert-artwork > em {
+    margin-top: 6px;
+    font-size: 4px;
+  }
+
+  .jlcert-artwork > b {
+    font-size: 6px;
+  }
+
+  .jlcert-artwork > p {
+    margin-top: 5px;
+    font-size: 3.7px;
+  }
+
+  .jlcert-artwork > h3 {
+    font-size: 5.5px;
+  }
+
+  .jlcert-mini-brand {
+    margin-top: 6px;
+  }
+
+  .jlcert-certificate-medal {
+    width: 24px;
+    height: 24px;
+    right: 10px;
+    top: 8px;
+  }
+
+  .jlcert-card-copy h2 {
+    font-size: 15px;
+  }
+
+  .jlcert-card-copy p {
+    align-items: flex-start;
+    font-size: 10px;
+  }
+
+  .jlcert-card-action button {
+    width: 100%;
+  }
+
+  .jlcert-modal-backdrop {
+    padding: 10px;
+  }
+
+  .jlcert-artwork.is-large {
+    height: 260px;
+  }
+
+  .jlcert-artwork.is-large > strong {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 390px) {
+  .jlcert-mobile-brand > a {
+    display: none;
+  }
+
+  .jlcert-card {
+    grid-template-columns: 102px minmax(0, 1fr);
+  }
+
+  .jlcert-artwork {
+    height: 90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jlcert-page *,
+  .jlcert-page *::before,
+  .jlcert-page *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

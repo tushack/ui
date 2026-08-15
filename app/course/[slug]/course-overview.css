@@ -1,0 +1,1566 @@
+:root {
+  --jlco-sidebar-width: 213px;
+  --jlco-topbar-height: 66px;
+  --jlco-right-width: 280px;
+  --jlco-purple: #7350eb;
+  --jlco-purple-dark: #6542df;
+  --jlco-navy: #10194a;
+  --jlco-copy: #4f5d83;
+  --jlco-line: #e5e8f0;
+  --jlco-page-bg: #f8f9fc;
+}
+
+html.jlco-scroll-root,
+body.jlco-scroll-root {
+  width: 100% !important;
+  min-height: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+body.jlco-scroll-root {
+  margin: 0 !important;
+  background: var(--jlco-page-bg) !important;
+}
+
+.jlco-page,
+.jlco-page * {
+  box-sizing: border-box;
+}
+
+.jlco-page {
+  width: 100%;
+  min-height: 100dvh;
+  height: auto !important;
+  display: grid;
+  grid-template-columns: var(--jlco-sidebar-width) minmax(0, 1fr);
+  overflow: visible !important;
+  color: var(--jlco-navy);
+  background: var(--jlco-page-bg);
+  font-family:
+    Inter,
+    Nunito,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.jlco-page button,
+.jlco-page input {
+  font: inherit;
+}
+
+.jlco-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------
+   Existing shared LEFT SIDEBAR styles only.
+   Component is reused; not recreated in this screen.
+--------------------------------------------------------- */
+.jlco-sidebar {
+  width: var(--jlco-sidebar-width);
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  border-right: 1px solid #e7eaf2;
+  background: #fff;
+}
+
+.jlco-sidebar-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 14px 16px;
+  overflow-y: auto;
+}
+
+.jlco-brand {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 7px 16px;
+  color: #4d34d5;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.jlco-brand img {
+  width: 37px;
+  height: auto;
+}
+
+.jlco-side-nav {
+  display: grid;
+  gap: 5px;
+}
+
+.jlco-side-nav a {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 11px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: #334572;
+  font-size: 12px;
+}
+
+.jlco-side-nav a > span {
+  width: 20px;
+  height: 20px;
+}
+
+.jlco-side-nav a svg {
+  width: 100%;
+  height: 100%;
+}
+
+.jlco-side-nav a b {
+  font-weight: 500;
+}
+
+.jlco-side-nav a.is-active {
+  color: #6747e8;
+  background: #f1eeff;
+}
+
+.jlco-side-nav a.is-active b {
+  font-weight: 600;
+}
+
+.jlco-child-card {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  margin-top: auto;
+  padding: 11px;
+  border: 1px solid var(--jlco-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.jlco-avatar-large {
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.jlco-child-card strong,
+.jlco-child-card span {
+  display: block;
+}
+
+.jlco-child-card strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.jlco-child-card span {
+  margin-top: 2px;
+  color: #6a7698;
+  font-size: 9px;
+}
+
+.jlco-child-card button {
+  grid-column: 1 / -1;
+  min-height: 34px;
+  border: 1px solid #e0e4ed;
+  border-radius: 8px;
+  color: #5c3ee2;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------
+   Main content + sticky topbar
+--------------------------------------------------------- */
+.jlco-content {
+  min-width: 0;
+  min-height: 100dvh;
+  overflow: visible !important;
+}
+
+.jlco-topbar {
+  min-height: var(--jlco-topbar-height);
+  position: sticky;
+  top: 0;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  padding: 9px 24px;
+  border-bottom: 1px solid #e8eaf0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+}
+
+.jlco-search {
+  width: min(430px, 45vw);
+  min-height: 38px;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 18px;
+  gap: 8px;
+  align-items: center;
+  margin-left: clamp(20px, 17vw, 240px);
+  padding: 0 13px;
+  border: 1px solid #dce1ec;
+  border-radius: 11px;
+  color: #526188;
+  background: #fff;
+}
+
+.jlco-search input {
+  min-width: 0;
+  border: 0;
+  outline: none;
+  color: #2b365e;
+  background: transparent;
+  font-size: 11px;
+}
+
+.jlco-search input::placeholder {
+  color: #7b86a3;
+}
+
+.jlco-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.jlco-xp {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid #e1e4ec;
+  border-radius: 13px;
+  background: #fff;
+  font-size: 10px;
+}
+
+.jlco-xp span {
+  display: grid;
+  place-items: center;
+  color: #f3b329;
+}
+
+.jlco-xp strong {
+  font-weight: 600;
+}
+
+.jlco-notification,
+.jlco-mobile-notification {
+  position: relative;
+  border: 0;
+  color: #2d3962;
+  background: transparent;
+  cursor: pointer;
+}
+
+.jlco-notification {
+  width: 38px;
+  height: 38px;
+}
+
+.jlco-notification > span,
+.jlco-mobile-notification > span {
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #ee3654;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.jlco-profile {
+  display: grid;
+  grid-template-columns: 38px auto 14px;
+  gap: 8px;
+  align-items: center;
+  border: 0;
+  color: var(--jlco-navy);
+  background: transparent;
+  cursor: pointer;
+}
+
+.jlco-profile > img {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.jlco-profile strong,
+.jlco-profile small {
+  display: block;
+  text-align: left;
+}
+
+.jlco-profile strong {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.jlco-profile small {
+  margin-top: 2px;
+  color: #77819e;
+  font-size: 8px;
+}
+
+.jlco-mobile-topbar {
+  display: none;
+}
+
+/* ---------------------------------------------------------
+   Workspace: main scroll page + fixed/sticky RIGHT SIDE
+--------------------------------------------------------- */
+.jlco-workspace {
+  width: min(1235px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--jlco-right-width);
+  gap: 22px;
+  margin: 0 auto;
+  padding: 16px 20px 32px;
+  overflow: visible !important;
+}
+
+.jlco-main-column {
+  min-width: 0;
+}
+
+.jlco-breadcrumb {
+  min-height: 29px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #737fa0;
+  font-size: 10px;
+}
+
+.jlco-breadcrumb a:nth-of-type(2) {
+  color: #684ae5;
+}
+
+.jlco-breadcrumb span {
+  color: #28345d;
+}
+
+/* ---------------------------------------------------------
+   Course overview card - matches reference proportions
+--------------------------------------------------------- */
+.jlco-course-overview {
+  display: grid;
+  grid-template-columns: 263px minmax(0, 1fr);
+  gap: 20px;
+  min-height: 244px;
+  margin-top: 5px;
+  padding: 15px;
+  border: 1px solid var(--jlco-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 17px rgba(35, 46, 89, 0.035);
+}
+
+.jlco-course-image {
+  min-height: 214px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #6d43de;
+}
+
+.jlco-course-image img {
+  object-fit: cover;
+}
+
+.jlco-course-copy {
+  min-width: 0;
+  padding: 4px 2px 0;
+}
+
+.jlco-course-copy h1 {
+  margin: 0;
+  font-size: clamp(28px, 2.35vw, 38px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.jlco-course-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+
+.jlco-course-tags > span {
+  min-height: 25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border-radius: 999px;
+  color: #684ce0;
+  background: #f0edff;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.jlco-course-tags .is-progress {
+  color: #2e8a46;
+  background: #eaf7ec;
+}
+
+.jlco-course-tags .is-progress i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #42b956;
+}
+
+.jlco-course-copy > p {
+  max-width: 620px;
+  margin: 17px 0 0;
+  color: #3e4c73;
+  font-size: 10.5px;
+  line-height: 1.7;
+}
+
+.jlco-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: 20px;
+  overflow: hidden;
+  border: 1px solid #e8eaf1;
+  border-radius: 9px;
+}
+
+.jlco-stat {
+  min-width: 0;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 9px;
+  border-right: 1px solid #eceef3;
+}
+
+.jlco-stat:last-child {
+  border-right: 0;
+}
+
+.jlco-stat-icon {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 27px;
+  color: #4d6bf0;
+}
+
+.jlco-stat-icon.game {
+  color: #654be0;
+}
+
+.jlco-stat-icon.quiz {
+  color: #c459dc;
+}
+
+.jlco-stat-icon.project {
+  color: #4b77ef;
+}
+
+.jlco-stat-icon.level {
+  color: #44ad52;
+}
+
+.jlco-stat-icon.calendar {
+  color: #6478ed;
+}
+
+.jlco-stat strong,
+.jlco-stat small {
+  display: block;
+}
+
+.jlco-stat strong {
+  overflow: hidden;
+  color: #1f2a52;
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jlco-stat small {
+  margin-top: 3px;
+  color: #7a84a2;
+  font-size: 7.5px;
+}
+
+/* ---------------------------------------------------------
+   Progress row
+--------------------------------------------------------- */
+.jlco-progress-card {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr) 178px;
+  gap: 18px;
+  align-items: center;
+  min-height: 104px;
+  margin-top: 13px;
+  padding: 13px 17px;
+  border: 1px solid var(--jlco-line);
+  border-radius: 13px;
+  background: #fff;
+}
+
+.jlco-progress-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-right: 17px;
+  border-right: 1px solid #e8eaf1;
+}
+
+.jlco-party-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  color: #f08a4e;
+  transform: rotate(-10deg);
+}
+
+.jlco-progress-left small,
+.jlco-progress-left strong,
+.jlco-progress-left span {
+  display: block;
+}
+
+.jlco-progress-left small {
+  color: #4f5c7f;
+  font-size: 9px;
+}
+
+.jlco-progress-left strong {
+  margin-top: 2px;
+  color: #7652ee;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.jlco-progress-left > div > span {
+  margin-top: 4px;
+  color: #59668c;
+  font-size: 10px;
+}
+
+.jlco-progress-center > div:first-child {
+  display: flex;
+  justify-content: flex-end;
+  color: #324064;
+  font-size: 8px;
+}
+
+.jlco-progress-track {
+  height: 9px;
+  overflow: hidden;
+  margin-top: 9px;
+  border-radius: 999px;
+  background: #e9e7f6;
+}
+
+.jlco-progress-track i {
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7651ee, #6847e4);
+}
+
+.jlco-progress-actions {
+  display: grid;
+  gap: 7px;
+}
+
+.jlco-progress-actions a:first-child {
+  min-height: 41px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 8px;
+  color: #fff;
+  background: linear-gradient(90deg, #7d58ef, #6842e4);
+  box-shadow: 0 9px 18px rgba(106, 66, 226, 0.16);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.jlco-progress-actions a:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #6847e7;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   About + learning
+--------------------------------------------------------- */
+.jlco-information-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 13px;
+}
+
+.jlco-info-card {
+  min-height: 194px;
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid var(--jlco-line);
+  border-radius: 13px;
+  background: #fff;
+}
+
+.jlco-info-card h2,
+.jlco-course-content-card h2,
+.jlco-games-card h2,
+.jlco-achievement-card h2,
+.jlco-certificate-card h2,
+.jlco-help-card h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.jlco-info-card > p {
+  max-width: 89%;
+  margin: 14px 0 0;
+  color: #435176;
+  font-size: 9.5px;
+  line-height: 1.75;
+}
+
+.jlco-info-rocket {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  color: #b7c6ef;
+  opacity: 0.52;
+  transform: rotate(20deg);
+}
+
+.jlco-learn-card ul {
+  width: calc(100% - 130px);
+  display: grid;
+  gap: 9px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jlco-learn-card li {
+  position: relative;
+  padding-left: 21px;
+  color: #435176;
+  font-size: 9.5px;
+}
+
+.jlco-learn-card li::before {
+  content: "✓";
+  width: 13px;
+  height: 13px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #7151e8;
+  font-size: 7px;
+  font-weight: 600;
+}
+
+.jlco-brain-art {
+  width: 133px;
+  height: auto;
+  position: absolute;
+  right: 4px;
+  bottom: 0;
+  object-fit: contain;
+}
+
+/* ---------------------------------------------------------
+   Course content
+--------------------------------------------------------- */
+.jlco-course-content-card,
+.jlco-games-card {
+  margin-top: 13px;
+  padding: 12px;
+  border: 1px solid var(--jlco-line);
+  border-radius: 13px;
+  background: #fff;
+}
+
+.jlco-course-content-card > header,
+.jlco-games-card > header,
+.jlco-achievement-card > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jlco-course-content-card > header button {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 0;
+  color: #7350e9;
+  background: transparent;
+  font-size: 8.5px;
+  cursor: pointer;
+}
+
+.jlco-module-list {
+  margin-top: 10px;
+  overflow: hidden;
+  border: 1px solid #e8eaf0;
+  border-radius: 8px;
+}
+
+.jlco-module-list article {
+  border-bottom: 1px solid #eceef3;
+}
+
+.jlco-module-list article:last-child {
+  border-bottom: 0;
+}
+
+.jlco-module-list article.is-current {
+  background: #f2efff;
+}
+
+.jlco-module-list article > button {
+  width: 100%;
+  min-height: 35px;
+  display: grid;
+  grid-template-columns: 20px 18px minmax(0, 1fr) 74px 75px 16px;
+  gap: 6px;
+  align-items: center;
+  padding: 0 10px;
+  border: 0;
+  color: #263259;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jlco-module-status {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  color: #6c789a;
+}
+
+.jlco-module-status.complete {
+  color: #1ca984;
+}
+
+.jlco-module-status.current {
+  color: #7651ee;
+}
+
+.jlco-module-list strong,
+.jlco-module-list b {
+  font-size: 8.5px;
+  font-weight: 600;
+}
+
+.jlco-module-list small,
+.jlco-module-time {
+  color: #677394;
+  font-size: 7.5px;
+}
+
+.jlco-module-time {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.jlco-module-details {
+  padding: 8px 53px 11px;
+  color: #667293;
+  font-size: 8.5px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   Included games
+--------------------------------------------------------- */
+.jlco-games-card > header a {
+  color: #6c49e6;
+  font-size: 8.5px;
+  font-weight: 500;
+}
+
+.jlco-game-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(112px, 1fr));
+  gap: 9px;
+  margin-top: 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.jlco-game-grid article {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e5e8ef;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.jlco-game-image {
+  height: 66px;
+  position: relative;
+  overflow: hidden;
+  background: #eef1fa;
+}
+
+.jlco-game-image img {
+  object-fit: cover;
+}
+
+.jlco-game-grid article > div:last-child {
+  position: relative;
+  padding: 8px 8px 8px 27px;
+}
+
+.jlco-game-icon {
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  color: #7351ea;
+}
+
+.jlco-game-grid strong,
+.jlco-game-grid small {
+  display: block;
+}
+
+.jlco-game-grid strong {
+  overflow: hidden;
+  font-size: 8px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jlco-game-grid small {
+  margin-top: 3px;
+  color: #7b85a3;
+  font-size: 7px;
+}
+
+/* ---------------------------------------------------------
+   RIGHT SIDE - fixed/sticky as requested
+--------------------------------------------------------- */
+.jlco-right-rail {
+  min-width: 0;
+  position: sticky;
+  top: calc(var(--jlco-topbar-height) + 17px);
+  align-self: start;
+  display: grid;
+  gap: 13px;
+  max-height: calc(100dvh - var(--jlco-topbar-height) - 32px);
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.jlco-summary-card,
+.jlco-achievement-card,
+.jlco-certificate-card,
+.jlco-help-card {
+  overflow: hidden;
+  border: 1px solid var(--jlco-line);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 17px rgba(36, 47, 89, 0.035);
+}
+
+.jlco-summary-card {
+  padding-bottom: 14px;
+}
+
+.jlco-trophy-cover {
+  height: 98px;
+  position: relative;
+  overflow: hidden;
+  background: #6544e9;
+}
+
+.jlco-trophy-cover img {
+  object-fit: cover;
+}
+
+.jlco-summary-rows {
+  padding: 18px 16px 9px;
+}
+
+.jlco-summary-rows > div {
+  min-height: 39px;
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  color: #435073;
+  font-size: 9.5px;
+}
+
+.jlco-summary-rows span {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.jlco-summary-rows span.blue {
+  color: #3d68ed;
+}
+
+.jlco-summary-rows span.green {
+  color: #42ad5b;
+}
+
+.jlco-summary-rows span.slate {
+  color: #62779d;
+}
+
+.jlco-summary-rows span.cyan {
+  color: #329ee6;
+}
+
+.jlco-summary-rows span.orange {
+  color: #f29343;
+}
+
+.jlco-summary-rows b {
+  font-weight: 500;
+}
+
+.jlco-summary-rows strong {
+  color: #1e294f;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.jlco-xp-row {
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 0 16px;
+  border-top: 1px solid #eceef3;
+  color: #405073;
+  font-size: 9px;
+}
+
+.jlco-xp-row > span {
+  color: #f3ae28;
+}
+
+.jlco-xp-row b {
+  font-weight: 500;
+}
+
+.jlco-xp-row strong {
+  color: #1e294f;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.jlco-right-primary,
+.jlco-report-button {
+  width: calc(100% - 28px);
+  min-height: 42px;
+  margin: 8px 14px 0;
+  border-radius: 8px;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.jlco-right-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff !important;
+  background: linear-gradient(90deg, #7a55ed, #6540e1);
+}
+
+.jlco-report-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #7450eb;
+  color: #6744e2;
+  background: #fff;
+  cursor: pointer;
+}
+
+.jlco-achievement-card,
+.jlco-certificate-card,
+.jlco-help-card {
+  padding: 14px;
+}
+
+.jlco-achievement-card header button {
+  border: 0;
+  color: #7350e9;
+  background: transparent;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.jlco-badge-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.jlco-badge-row img {
+  width: 100%;
+  max-width: 55px;
+  height: auto;
+  justify-self: center;
+  object-fit: contain;
+}
+
+.jlco-achievement-card > p {
+  margin: 9px 0 0;
+  color: #687393;
+  font-size: 8px;
+}
+
+.jlco-certificate-card,
+.jlco-help-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px;
+  gap: 8px;
+  align-items: center;
+}
+
+.jlco-certificate-card p,
+.jlco-help-card p {
+  margin: 8px 0 0;
+  color: #59668b;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.jlco-certificate-card button,
+.jlco-help-card button {
+  min-height: 31px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  padding: 0 12px;
+  border: 1px solid #7450eb;
+  border-radius: 7px;
+  color: #6846e4;
+  background: #fff;
+  font-size: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jlco-certificate-card > img,
+.jlco-help-card > img {
+  width: 74px;
+  height: auto;
+  justify-self: end;
+  object-fit: contain;
+}
+
+/* ---------------------------------------------------------
+   110% zoom / medium desktop.
+   Maintain same screen without clipping.
+--------------------------------------------------------- */
+@media (max-width: 1320px) {
+  :root {
+    --jlco-sidebar-width: 205px;
+    --jlco-right-width: 252px;
+  }
+
+  .jlco-workspace {
+    gap: 14px;
+    padding-inline: 14px;
+  }
+
+  .jlco-search {
+    margin-left: clamp(10px, 8vw, 100px);
+  }
+
+  .jlco-course-overview {
+    grid-template-columns: 228px minmax(0, 1fr);
+  }
+
+  .jlco-stat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .jlco-stat:nth-child(3) {
+    border-right: 0;
+  }
+
+  .jlco-stat:nth-child(-n + 3) {
+    border-bottom: 1px solid #eceef3;
+  }
+
+  .jlco-progress-card {
+    grid-template-columns: 180px minmax(0, 1fr) 160px;
+    gap: 12px;
+  }
+
+  .jlco-progress-left {
+    padding-right: 10px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .jlco-page {
+    display: block;
+  }
+
+  .jlco-sidebar {
+    width: min(290px, 86vw);
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+    box-shadow: 18px 0 45px rgba(22, 31, 66, 0.16);
+  }
+
+  .jlco-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .jlco-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    border: 0;
+    background: rgba(18, 26, 60, 0.36);
+  }
+
+  .jlco-topbar {
+    display: none;
+  }
+
+  .jlco-mobile-topbar {
+    min-height: 58px;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e7e9ef;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+  }
+
+  .jlco-mobile-topbar > button {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    color: #27345e;
+    background: transparent;
+  }
+
+  .jlco-mobile-topbar > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #4930d1;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .jlco-mobile-topbar > a img {
+    width: 28px;
+    height: auto;
+  }
+
+  .jlco-workspace {
+    width: min(920px, 100%);
+    grid-template-columns: 1fr;
+  }
+
+  .jlco-right-rail {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jlco-summary-card {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .jlco-workspace {
+    padding: 10px 9px 26px;
+  }
+
+  .jlco-breadcrumb {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .jlco-course-overview {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    padding: 12px;
+  }
+
+  .jlco-course-image {
+    min-height: 218px;
+  }
+
+  .jlco-course-copy h1 {
+    font-size: 28px;
+  }
+
+  .jlco-course-copy > p {
+    font-size: 10.5px;
+  }
+
+  .jlco-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .jlco-stat {
+    border-bottom: 1px solid #eceef3;
+  }
+
+  .jlco-stat:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .jlco-stat:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .jlco-progress-card {
+    grid-template-columns: 1fr;
+  }
+
+  .jlco-progress-left {
+    border-right: 0;
+    border-bottom: 1px solid #e8eaf1;
+    padding: 0 0 12px;
+  }
+
+  .jlco-progress-center > div:first-child {
+    justify-content: flex-start;
+  }
+
+  .jlco-information-row,
+  .jlco-right-rail {
+    grid-template-columns: 1fr;
+  }
+
+  .jlco-summary-card {
+    grid-row: auto;
+  }
+
+  .jlco-module-list article > button {
+    grid-template-columns: 20px 18px minmax(0, 1fr) 16px;
+    padding-block: 7px;
+  }
+
+  .jlco-module-list small,
+  .jlco-module-time {
+    display: none;
+  }
+
+  .jlco-learn-card ul {
+    width: calc(100% - 92px);
+  }
+
+  .jlco-brain-art {
+    width: 100px;
+  }
+
+  .jlco-game-grid {
+    grid-template-columns: repeat(6, 132px);
+  }
+}
+
+@media (max-width: 430px) {
+  .jlco-mobile-topbar > a span {
+    font-size: 15px;
+  }
+
+  .jlco-course-image {
+    min-height: 190px;
+  }
+
+  .jlco-stat {
+    min-height: 60px;
+  }
+
+  .jlco-information-row {
+    gap: 10px;
+  }
+
+  .jlco-info-card {
+    min-height: 185px;
+  }
+
+  .jlco-learn-card ul {
+    width: calc(100% - 70px);
+  }
+
+  .jlco-brain-art {
+    width: 82px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jlco-page *,
+  .jlco-page *::before,
+  .jlco-page *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* JL_REMOVE_RIGHT_RAIL_FIX_START */
+
+/* Entire marked right panel removed */
+.jlco-right-rail {
+  display: none !important;
+}
+
+/* Main course content now uses the full available width */
+.jlco-workspace {
+  width: min(1180px, 100%) !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0 !important;
+  padding-left: clamp(16px, 2vw, 28px) !important;
+  padding-right: clamp(16px, 2vw, 28px) !important;
+}
+
+.jlco-main-column {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Keep page properly scrollable */
+html.jlco-scroll-root,
+body.jlco-scroll-root {
+  min-height: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+.jlco-page,
+.jlco-content,
+.jlco-workspace,
+.jlco-main-column {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Course header should fill the wider content area cleanly */
+.jlco-course-overview {
+  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr) !important;
+  gap: clamp(18px, 2vw, 28px) !important;
+}
+
+.jlco-course-image {
+  min-height: 238px !important;
+}
+
+.jlco-course-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.jlco-course-copy > p {
+  max-width: 760px !important;
+}
+
+/* Stats can stay in one row on wide desktop */
+.jlco-stat-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+}
+
+.jlco-stat {
+  min-height: 70px;
+}
+
+.jlco-stat:nth-child(-n + 3) {
+  border-bottom: 0 !important;
+}
+
+.jlco-stat:nth-child(3) {
+  border-right: 1px solid #eceef3 !important;
+}
+
+.jlco-stat:last-child {
+  border-right: 0 !important;
+}
+
+/* Progress block better proportion after right panel removal */
+.jlco-progress-card {
+  grid-template-columns: 210px minmax(0, 1fr) 190px !important;
+  gap: 18px !important;
+}
+
+/* Improve lower information cards with full-width layout */
+.jlco-information-row {
+  gap: 16px !important;
+}
+
+.jlco-info-card {
+  min-height: 205px;
+}
+
+.jlco-course-content-card,
+.jlco-games-card {
+  width: 100%;
+}
+
+/* 110% zoom / medium desktop */
+@media (max-width: 1320px) {
+  .jlco-workspace {
+    width: min(1100px, 100%) !important;
+  }
+
+  .jlco-course-overview {
+    grid-template-columns: minmax(225px, 270px) minmax(0, 1fr) !important;
+  }
+
+  .jlco-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .jlco-stat:nth-child(-n + 3) {
+    border-bottom: 1px solid #eceef3 !important;
+  }
+
+  .jlco-stat:nth-child(3) {
+    border-right: 0 !important;
+  }
+
+  .jlco-progress-card {
+    grid-template-columns: 185px minmax(0, 1fr) 175px !important;
+    gap: 13px !important;
+  }
+}
+
+@media (max-width: 1120px) {
+  .jlco-workspace {
+    width: min(920px, 100%) !important;
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .jlco-workspace {
+    padding: 10px 10px 28px !important;
+  }
+
+  .jlco-course-overview {
+    grid-template-columns: 1fr !important;
+  }
+
+  .jlco-course-image {
+    min-height: 220px !important;
+  }
+
+  .jlco-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .jlco-stat:nth-child(2n) {
+    border-right: 0 !important;
+  }
+
+  .jlco-stat:nth-child(3) {
+    border-right: 1px solid #eceef3 !important;
+  }
+
+  .jlco-stat:nth-last-child(-n + 2) {
+    border-bottom: 0 !important;
+  }
+
+  .jlco-progress-card {
+    grid-template-columns: 1fr !important;
+  }
+
+  .jlco-information-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .jlco-course-image {
+    min-height: 190px !important;
+  }
+}
+
+/* JL_REMOVE_RIGHT_RAIL_FIX_END */

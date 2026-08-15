@@ -313,3 +313,541 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 }
 
 /* JL_LOGIN_BLOCK_DOWN_END */
+
+/* JL_GLOBAL_FIXED_SIDEBAR_START */
+
+/*
+  JuniorLabs shared application shell fix
+  ---------------------------------------
+  Goal:
+  - Left/shared navigation never scrolls with page content.
+  - Only the content area on the right scrolls.
+  - Applies to every app page that has a DIRECT child sidebar.
+  - Does not affect login / create-account / forgot-password screens.
+  - Nested sidebars (for example Settings inner menu) are not targeted.
+*/
+
+/* Lock the browser page itself only when a shared app sidebar exists. */
+html:has(body main > aside[class*="-sidebar"]),
+body:has(main > aside[class*="-sidebar"]) {
+  width: 100% !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+}
+
+/*
+  The main app shell itself stays viewport-height.
+  The content section becomes the ONLY vertical scroll container.
+*/
+main:has(> aside[class*="-sidebar"]) {
+  width: 100% !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+}
+
+/*
+  Shared navigation:
+  keep it pinned to the viewport.
+  We use direct-child targeting so Settings' inner left menu is untouched.
+*/
+main > aside[class*="-sidebar"] {
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+  align-self: start !important;
+  overflow: hidden !important;
+}
+
+/*
+  IMPORTANT:
+  Earlier page CSS uses overflow-y:auto on sidebar-inner,
+  which creates the extra scrollbar visible beside navigation.
+  Remove that scrollbar globally.
+*/
+main > aside[class*="-sidebar"] > div[class*="-sidebar-inner"] {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  scrollbar-width: none !important;
+}
+
+main > aside[class*="-sidebar"] > div[class*="-sidebar-inner"]::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/*
+  All direct right-side content wrappers generated across the JuniorLabs UI.
+  Handles names such as:
+  .mc-content, .sd-content, .jlco-content, .jlcp-content,
+  .jlcart-content, .settings-content, etc.
+*/
+main:has(> aside[class*="-sidebar"]) > section[class*="-content"],
+main:has(> aside[class*="-sidebar"]) > div[class*="-content"] {
+  min-width: 0 !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-gutter: stable;
+}
+
+/* Avoid nested page wrappers creating a second vertical scrollbar. */
+main:has(> aside[class*="-sidebar"])
+  > section[class*="-content"]
+  main,
+main:has(> aside[class*="-sidebar"])
+  > section[class*="-content"]
+  section,
+main:has(> aside[class*="-sidebar"])
+  > div[class*="-content"]
+  main {
+  max-height: none;
+}
+
+/*
+  Desktop navigation is visually fixed while the right content scrolls.
+  Sticky keeps the existing grid column sizing intact, unlike position:fixed,
+  so none of the current page layouts shift or collapse.
+*/
+@media (min-width: 1121px) {
+  main > aside[class*="-sidebar"] {
+    position: sticky !important;
+    top: 0 !important;
+  }
+
+  /*
+    Fit the complete navigation at normal and 110% browser zoom
+    without needing its own scrollbar.
+  */
+  main > aside[class*="-sidebar"] > div[class*="-sidebar-inner"] {
+    padding-top: clamp(12px, 2.2vh, 22px) !important;
+    padding-bottom: clamp(10px, 1.7vh, 16px) !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] {
+    min-height: clamp(42px, 6vh, 54px) !important;
+    padding-bottom: clamp(8px, 1.5vh, 16px) !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] {
+    gap: clamp(1px, .55vh, 5px) !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a {
+    min-height: clamp(35px, 5.1vh, 44px) !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-child-card"] {
+    margin-top: auto !important;
+  }
+}
+
+/*
+  Short desktop/laptop screens and 110%+ zoom:
+  compact ONLY the shared navigation spacing.
+  Content/design itself is not changed.
+*/
+@media (min-width: 1121px) and (max-height: 820px) {
+  main > aside[class*="-sidebar"] > div[class*="-sidebar-inner"] {
+    padding: 10px 10px 9px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] {
+    min-height: 40px !important;
+    padding-bottom: 7px !important;
+    font-size: 19px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] img {
+    max-height: 32px !important;
+    width: auto !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] {
+    gap: 1px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a {
+    min-height: 36px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-child-card"] {
+    padding: 8px !important;
+  }
+}
+
+@media (min-width: 1121px) and (max-height: 700px) {
+  main > aside[class*="-sidebar"] > div[class*="-sidebar-inner"] {
+    padding: 7px 9px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] {
+    min-height: 34px !important;
+    padding-bottom: 4px !important;
+    font-size: 17px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] img {
+    max-height: 27px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a {
+    min-height: 32px !important;
+    font-size: 10.5px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a > span {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-child-card"] {
+    padding: 6px !important;
+  }
+}
+
+/*
+  Tablet/mobile:
+  Existing page CSS already changes the shared sidebar to a fixed drawer.
+  We do NOT override left/transform/open states.
+  We only make sure the drawer itself never gets a second scrollbar and the
+  right content remains the scrollable area.
+*/
+@media (max-width: 1120px) {
+  main > aside[class*="-sidebar"] {
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+
+  main > aside[class*="-sidebar"] > div[class*="-sidebar-inner"] {
+    padding-top: 12px !important;
+    padding-bottom: 10px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] {
+    min-height: 42px !important;
+    padding-bottom: 8px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] {
+    gap: 2px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a {
+    min-height: 38px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-child-card"] {
+    margin-top: auto !important;
+  }
+
+  main:has(> aside[class*="-sidebar"]) > section[class*="-content"],
+  main:has(> aside[class*="-sidebar"]) > div[class*="-content"] {
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* Extra compact drawer for short phones / landscape devices. */
+@media (max-width: 1120px) and (max-height: 650px) {
+  main > aside[class*="-sidebar"] > div[class*="-sidebar-inner"] {
+    padding: 7px 9px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] {
+    min-height: 34px !important;
+    padding-bottom: 4px !important;
+    font-size: 17px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] {
+    gap: 0 !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a {
+    min-height: 32px !important;
+    font-size: 10px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-child-card"] {
+    padding: 6px !important;
+  }
+}
+
+/* JL_GLOBAL_FIXED_SIDEBAR_END */
+
+/* JL_SIDEBAR_SPACING_POLISH_START */
+
+/*
+  Shared JuniorLabs sidebar visual polish
+  ----------------------------------------
+  Only spacing / vertical alignment is adjusted.
+  Existing sidebar component, routes, icons and JuniorLabs logo stay unchanged.
+  This intentionally comes AFTER the previous global fixed-sidebar rules.
+*/
+
+/* Desktop + laptop */
+@media (min-width: 1121px) {
+  /*
+    Bring the JuniorLabs logo slightly lower and give the top area
+    the same breathing room as the reference Settings sidebar.
+  */
+  main > aside[class*="-sidebar"] > div[class*="-sidebar-inner"] {
+    padding-top: 27px !important;
+    padding-right: 16px !important;
+    padding-bottom: 17px !important;
+    padding-left: 16px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] {
+    min-height: 72px !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding: 3px 9px 20px !important;
+    font-size: 22px !important;
+    line-height: 1.15 !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] img {
+    width: auto !important;
+    max-width: 42px !important;
+    height: 37px !important;
+    max-height: 37px !important;
+    object-fit: contain !important;
+    flex: 0 0 auto !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] > span,
+  main > aside[class*="-sidebar"] [class*="-brand"] > b {
+    padding-top: 6px !important;
+    font-weight: 600 !important;
+  }
+
+  /*
+    Main issue in the current screenshot:
+    rows are too close together. Keep each item roomy and consistent.
+  */
+  main > aside[class*="-sidebar"] [class*="-side-nav"] {
+    display: grid !important;
+    gap: 5px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a {
+    min-height: 49px !important;
+    height: 49px !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+    font-size: 12.5px !important;
+    line-height: 1.2 !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a > span {
+    width: 21px !important;
+    height: 21px !important;
+    flex: 0 0 21px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a b {
+    font-weight: 500 !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a[class*="active"] b,
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a.is-active b {
+    font-weight: 600 !important;
+  }
+
+  /*
+    Keep child card at the bottom, but don't let it look crushed.
+  */
+  main > aside[class*="-sidebar"] [class*="-child-card"] {
+    min-height: 104px !important;
+    margin-top: auto !important;
+    padding: 11px !important;
+    gap: 9px !important;
+    border-radius: 12px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-child-card"] button {
+    min-height: 36px !important;
+    margin-top: 3px !important;
+  }
+}
+
+/*
+  Typical 110% zoom / shorter laptop viewport.
+  Keep it spacious — only reduce slightly, unlike the old over-compacted rules.
+*/
+@media (min-width: 1121px) and (max-height: 820px) {
+  main > aside[class*="-sidebar"] > div[class*="-sidebar-inner"] {
+    padding-top: 21px !important;
+    padding-right: 13px !important;
+    padding-bottom: 12px !important;
+    padding-left: 13px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] {
+    min-height: 62px !important;
+    padding: 2px 8px 14px !important;
+    font-size: 20px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] img {
+    height: 34px !important;
+    max-height: 34px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] > span,
+  main > aside[class*="-sidebar"] [class*="-brand"] > b {
+    padding-top: 5px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] {
+    gap: 3px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a {
+    min-height: 45px !important;
+    height: 45px !important;
+    padding: 0 13px !important;
+    font-size: 12px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-child-card"] {
+    min-height: 92px !important;
+    padding: 9px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-child-card"] button {
+    min-height: 33px !important;
+  }
+}
+
+/* Very short desktop / extreme zoom: still readable and not "chipka hua". */
+@media (min-width: 1121px) and (max-height: 680px) {
+  main > aside[class*="-sidebar"] > div[class*="-sidebar-inner"] {
+    padding-top: 15px !important;
+    padding-right: 10px !important;
+    padding-bottom: 9px !important;
+    padding-left: 10px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] {
+    min-height: 52px !important;
+    padding: 1px 7px 10px !important;
+    font-size: 18px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] img {
+    height: 30px !important;
+    max-height: 30px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] {
+    gap: 2px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a {
+    min-height: 39px !important;
+    height: 39px !important;
+    padding: 0 11px !important;
+    font-size: 11px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a > span {
+    width: 19px !important;
+    height: 19px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-child-card"] {
+    min-height: 80px !important;
+    padding: 7px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-child-card"] button {
+    min-height: 30px !important;
+  }
+}
+
+/*
+  Tablet/mobile drawer:
+  same roomy visual hierarchy, but keep existing drawer/open/close logic untouched.
+*/
+@media (max-width: 1120px) {
+  main > aside[class*="-sidebar"] > div[class*="-sidebar-inner"] {
+    padding: 22px 14px 14px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] {
+    min-height: 62px !important;
+    padding: 2px 8px 15px !important;
+    font-size: 20px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] img {
+    width: auto !important;
+    height: 34px !important;
+    max-height: 34px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-brand"] > span,
+  main > aside[class*="-sidebar"] [class*="-brand"] > b {
+    padding-top: 5px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] {
+    gap: 4px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-side-nav"] a {
+    min-height: 45px !important;
+    height: 45px !important;
+    padding: 0 13px !important;
+  }
+
+  main > aside[class*="-sidebar"] [class*="-child-card"] {
+    margin-top: auto !important;
+    min-height: 92px !important;
+    padding: 9px !important;
+  }
+}
+
+/*
+  Do not allow an internal sidebar scrollbar.
+  The right-hand page content remains the scrollable area from the previous fix.
+*/
+main > aside[class*="-sidebar"],
+main > aside[class*="-sidebar"] > div[class*="-sidebar-inner"] {
+  overflow: hidden !important;
+  scrollbar-width: none !important;
+}
+
+main > aside[class*="-sidebar"] > div[class*="-sidebar-inner"]::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+}
+
+/* Do not change the Settings inner secondary menu. */
+main > section aside[class*="settings"],
+main > div aside[class*="settings"] {
+  /* intentionally untouched */
+}
+
+/* JL_SIDEBAR_SPACING_POLISH_END */

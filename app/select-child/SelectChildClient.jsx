@@ -4,36 +4,33 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-const childProfiles = [
+const children = [
   {
     id: 'arjun',
     name: 'Arjun Sharma',
     firstName: 'Arjun',
-    className: 'Class 5',
+    grade: 'Class 5',
     dateOfBirth: '10 May 2014',
     progress: 72,
-    avatar: '/assets/child-arjun.png',
-    avatarAlt: 'Arjun Sharma child profile',
+    avatar: '/assets/select-child-arjun.png',
   },
   {
     id: 'ananya',
     name: 'Ananya Sharma',
     firstName: 'Ananya',
-    className: 'Class 3',
+    grade: 'Class 3',
     dateOfBirth: '12 Aug 2016',
     progress: 58,
-    avatar: '/assets/child-ananya.png',
-    avatarAlt: 'Ananya Sharma child profile',
+    avatar: '/assets/select-child-ananya.png',
   },
   {
     id: 'vivaan',
     name: 'Vivaan Sharma',
     firstName: 'Vivaan',
-    className: 'Class 1',
+    grade: 'Class 1',
     dateOfBirth: '25 Jan 2018',
     progress: 35,
-    avatar: '/assets/child-vivaan.png',
-    avatarAlt: 'Vivaan Sharma child profile',
+    avatar: '/assets/select-child-vivaan.png',
   },
 ];
 
@@ -74,22 +71,33 @@ function PlusIcon() {
   );
 }
 
+function ShieldIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3 5.5 6v5.8c0 4.7 2.8 7.9 6.5 9.2 3.7-1.3 6.5-4.5 6.5-9.2V6L12 3Z" />
+      <path d="m9.5 11.8 1.6 1.6 3.6-3.8" />
+    </svg>
+  );
+}
+
 export default function SelectChildClient() {
   const router = useRouter();
-  const [selectedChild, setSelectedChild] = useState('');
+  const [openingChild, setOpeningChild] = useState('');
 
   useEffect(() => {
-    document.documentElement.classList.add('jlsc-scroll-page');
-    document.body.classList.add('jlsc-scroll-page');
+    document.documentElement.classList.add('jlcs-reference-page');
+    document.body.classList.add('jlcs-reference-page');
 
     return () => {
-      document.documentElement.classList.remove('jlsc-scroll-page');
-      document.body.classList.remove('jlsc-scroll-page');
+      document.documentElement.classList.remove('jlcs-reference-page');
+      document.body.classList.remove('jlcs-reference-page');
     };
   }, []);
 
   function continueAsChild(child) {
-    setSelectedChild(child.id);
+    if (openingChild) return;
+
+    setOpeningChild(child.id);
 
     try {
       window.localStorage.setItem(
@@ -97,12 +105,12 @@ export default function SelectChildClient() {
         JSON.stringify({
           id: child.id,
           name: child.name,
-          className: child.className,
+          grade: child.grade,
           avatar: child.avatar,
         })
       );
     } catch (error) {
-      console.warn('Could not save selected child.', error);
+      console.warn('Selected child could not be stored.', error);
     }
 
     window.setTimeout(() => {
@@ -111,75 +119,65 @@ export default function SelectChildClient() {
   }
 
   return (
-    <main className="jlsc-page">
-      <div className="jlsc-background-overlay" aria-hidden="true" />
-
-      <section className="jlsc-shell" aria-labelledby="select-child-title">
-        <header className="jlsc-header">
-          <h1 id="select-child-title">Welcome! Select Child Account</h1>
-          <p>Choose a child account to continue their learning journey. ✨</p>
+    <main className="jlcs-page">
+      <section className="jlcs-content" aria-labelledby="select-child-title">
+        <header className="jlcs-header">
+<h1 id="select-child-title">Welcome! Select Child Account</h1>
+          <p>Choose a child profile to continue their learning journey.</p>
+          <i aria-hidden="true" />
         </header>
 
-        <section className="jlsc-grid" aria-label="Available child accounts">
-          {childProfiles.map((child) => (
-            <article className="jlsc-child-card" key={child.id}>
-              <div className="jlsc-child-top">
-                <div className="jlsc-avatar-wrap">
-                  <Image
-                    src={child.avatar}
-                    alt={child.avatarAlt}
-                    width={150}
-                    height={150}
-                    priority={child.id === 'arjun'}
-                  />
-                </div>
-
-                <div className="jlsc-child-info">
-                  <div className="jlsc-name-row">
-                    <h2>{child.name}</h2>
-                    <span>Active</span>
-                  </div>
-
-                  <p>
-                    <GradeIcon />
-                    <span>{child.className}</span>
-                  </p>
-
-                  <p>
-                    <CalendarIcon />
-                    <span>{child.dateOfBirth}</span>
-                  </p>
-                </div>
+        <section className="jlcs-grid" aria-label="Child profiles">
+          {children.map((child) => (
+            <article className="jlcs-card" key={child.id}>
+              <div className="jlcs-avatar">
+                <Image
+                  src={child.avatar}
+                  alt={child.name + ' profile'}
+                  width={170}
+                  height={170}
+                  priority={child.id === 'arjun'}
+                />
               </div>
 
-              <div className="jlsc-divider" />
+              <h2>{child.name}</h2>
 
-              <section className="jlsc-progress" aria-label={child.name + ' learning progress'}>
-                <div>
-                  <span>Learning Progress</span>
-                  <strong>{child.progress}%</strong>
-                </div>
+              <div className="jlcs-meta">
+                <p>
+                  <GradeIcon />
+                  <span>{child.grade}</span>
+                </p>
+                <p>
+                  <CalendarIcon />
+                  <span>{child.dateOfBirth}</span>
+                </p>
+              </div>
 
-                <div
-                  className="jlsc-progress-track"
-                  role="progressbar"
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={child.progress}
-                  aria-label={child.name + ' progress'}
-                >
-                  <i style={{ width: child.progress + '%' }} />
-                </div>
-              </section>
+              <div className="jlcs-divider" />
+
+              <div className="jlcs-progress-title">
+                <span>Learning Progress</span>
+                <strong>{child.progress}%</strong>
+              </div>
+
+              <div
+                className="jlcs-progress-track"
+                role="progressbar"
+                aria-label={child.name + ' learning progress'}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={child.progress}
+              >
+                <i style={{ width: child.progress + '%' }} />
+              </div>
 
               <button
-                className="jlsc-continue"
                 type="button"
-                disabled={selectedChild !== ''}
+                disabled={Boolean(openingChild)}
                 onClick={() => continueAsChild(child)}
               >
                 <span>
-                  {selectedChild === child.id
+                  {openingChild === child.id
                     ? 'Opening Account...'
                     : 'Continue as ' + child.firstName}
                 </span>
@@ -188,23 +186,45 @@ export default function SelectChildClient() {
             </article>
           ))}
 
-          <article className="jlsc-add-card">
-            <div className="jlsc-add-icon" aria-hidden="true">
+          <article className="jlcs-add-card">
+            <div className="jlcs-add-circle" aria-hidden="true">
               <PlusIcon />
             </div>
 
             <h2>Add New Child</h2>
-            <p>You can add up to 4 child accounts.</p>
+            <p>
+              You can add up to
+              <br />
+              4 child accounts.
+            </p>
 
-            <button
-              type="button"
-              onClick={() => router.push('/settings')}
-            >
+            <button type="button" onClick={() => router.push('/add-child')}>
               <PlusIcon />
-              <span>Add New Child</span>
+              <span>Add Child</span>
             </button>
           </article>
         </section>
+
+        <aside className="jlcs-security-note">
+          <span className="jlcs-shield" aria-hidden="true">
+            <ShieldIcon />
+          </span>
+
+          <div>
+            <strong>Secure &amp; Personalized Learning</strong>
+            <p>
+              Each child gets a personalized experience and separate progress tracking.
+            </p>
+          </div>
+
+          <Image
+            className="jlcs-backpack"
+            src="/assets/select-child-backpack.png"
+            alt=""
+            width={138}
+            height={108}
+          />
+        </aside>
       </section>
     </main>
   );

@@ -49,3 +49,491 @@ body.jld-scroll-page .jld-page {
 }
 
 /* JL_DASHBOARD_PATCH_END */
+
+/* JL_DASHBOARD_CUP_AND_FOOTER_V2_START */
+
+/* =========================================================
+   FAQ RIGHT SIDE — INNOVATION CUP
+========================================================= */
+
+.jld-faq-grid {
+  align-items: stretch !important;
+}
+
+.jld-innovation-cup {
+  min-height: 248px !important;
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 185px minmax(0, 1fr) auto !important;
+  gap: 22px !important;
+  align-items: center !important;
+  overflow: hidden !important;
+  padding: 28px 34px 28px 24px !important;
+  border: 1px solid #f3d788 !important;
+  border-radius: 22px !important;
+  color: #0c245a !important;
+  background:
+    radial-gradient(circle at 78% 15%, rgba(255,255,255,.82), transparent 26%),
+    radial-gradient(circle at 8% 86%, rgba(255,209,77,.23), transparent 28%),
+    linear-gradient(112deg, #fff8dd 0%, #fff7d9 44%, #fff2c6 100%) !important;
+  box-shadow:
+    0 14px 35px rgba(186, 135, 24, .09),
+    inset 0 1px 0 rgba(255,255,255,.75) !important;
+}
+
+.jld-innovation-art {
+  min-width: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  align-self: center !important;
+}
+
+.jld-innovation-trophy-svg {
+  width: min(170px, 100%) !important;
+  height: auto !important;
+  display: block !important;
+  filter: drop-shadow(0 10px 15px rgba(177, 112, 0, .14)) !important;
+}
+
+.jld-innovation-copy {
+  position: relative !important;
+  z-index: 2 !important;
+  min-width: 0 !important;
+}
+
+.jld-innovation-copy > span {
+  display: block !important;
+  margin-bottom: 7px !important;
+  color: #e37100 !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  letter-spacing: .18em !important;
+  text-transform: uppercase !important;
+  font-weight: 600 !important;
+}
+
+.jld-innovation-copy h2 {
+  margin: 0 !important;
+  color: #0b255c !important;
+  font-size: clamp(25px, 2.2vw, 36px) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.035em !important;
+  font-weight: 600 !important;
+}
+
+.jld-innovation-copy p {
+  margin: 12px 0 0 !important;
+  color: #172d5f !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+
+.jld-innovation-button {
+  min-width: 144px !important;
+  min-height: 52px !important;
+  position: relative !important;
+  z-index: 2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  padding: 0 22px !important;
+  border-radius: 999px !important;
+  color: #17214b !important;
+  background: linear-gradient(180deg, #ffb515, #f7a300) !important;
+  box-shadow: 0 10px 24px rgba(230, 154, 0, .18) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.jld-innovation-button svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+.jld-innovation-button:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 13px 26px rgba(230, 154, 0, .24) !important;
+}
+
+.jld-innovation-spark {
+  position: absolute !important;
+  z-index: 1 !important;
+  color: #f5a400 !important;
+  line-height: 1 !important;
+  pointer-events: none !important;
+}
+
+.jld-spark-one {
+  left: 20px !important;
+  top: 25px !important;
+  font-size: 22px !important;
+}
+
+.jld-spark-two {
+  right: 34px !important;
+  top: 30px !important;
+  font-size: 12px !important;
+}
+
+.jld-spark-three {
+  right: 21px !important;
+  bottom: 31px !important;
+  font-size: 15px !important;
+}
+
+/* 110% zoom / normal laptop */
+@media (max-width: 1180px) {
+  .jld-innovation-cup {
+    grid-template-columns: 150px minmax(0, 1fr) auto !important;
+    gap: 17px !important;
+    padding: 24px 25px 24px 18px !important;
+  }
+
+  .jld-innovation-trophy-svg {
+    width: 145px !important;
+  }
+
+  .jld-innovation-copy h2 {
+    font-size: clamp(23px, 2.1vw, 31px) !important;
+  }
+
+  .jld-innovation-copy p {
+    font-size: 12px !important;
+  }
+
+  .jld-innovation-button {
+    min-width: 124px !important;
+    min-height: 47px !important;
+    padding-inline: 18px !important;
+  }
+}
+
+/* Dashboard already stacks FAQ at this breakpoint */
+@media (max-width: 900px) {
+  .jld-innovation-cup {
+    min-height: 230px !important;
+    grid-template-columns: 145px minmax(0, 1fr) !important;
+    padding: 24px !important;
+  }
+
+  .jld-innovation-button {
+    grid-column: 2 !important;
+    justify-self: start !important;
+    margin-top: -5px !important;
+  }
+}
+
+@media (max-width: 580px) {
+  .jld-innovation-cup {
+    min-height: 0 !important;
+    grid-template-columns: 100px minmax(0, 1fr) !important;
+    gap: 13px !important;
+    padding: 19px 16px !important;
+    border-radius: 17px !important;
+  }
+
+  .jld-innovation-trophy-svg {
+    width: 100px !important;
+  }
+
+  .jld-innovation-copy > span {
+    margin-bottom: 5px !important;
+    font-size: 8px !important;
+  }
+
+  .jld-innovation-copy h2 {
+    font-size: 20px !important;
+  }
+
+  .jld-innovation-copy p {
+    margin-top: 8px !important;
+    font-size: 10px !important;
+    line-height: 1.45 !important;
+  }
+
+  .jld-innovation-button {
+    min-width: 112px !important;
+    min-height: 40px !important;
+    grid-column: 1 / -1 !important;
+    justify-self: start !important;
+    margin: 3px 0 0 113px !important;
+    padding-inline: 15px !important;
+    font-size: 10px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .jld-innovation-cup {
+    grid-template-columns: 82px minmax(0, 1fr) !important;
+  }
+
+  .jld-innovation-trophy-svg {
+    width: 82px !important;
+  }
+
+  .jld-innovation-copy h2 {
+    font-size: 18px !important;
+  }
+
+  .jld-innovation-button {
+    margin-left: 95px !important;
+  }
+}
+
+/* =========================================================
+   FOOTER — REFERENCE STYLE
+========================================================= */
+
+.jld-footer {
+  padding: 34px 0 17px !important;
+  color: #fff !important;
+  background:
+    radial-gradient(circle at 86% 0%, rgba(21, 100, 221, .30), transparent 31%),
+    linear-gradient(108deg, #06265f 0%, #082f70 50%, #06275f 100%) !important;
+}
+
+.jld-footer .jld-container {
+  width: min(1380px, calc(100% - 56px)) !important;
+}
+
+.jld-footer-grid {
+  display: grid !important;
+  grid-template-columns:
+    minmax(300px, 1.45fr)
+    minmax(125px, .65fr)
+    minmax(125px, .7fr)
+    minmax(135px, .75fr)
+    minmax(235px, 1fr) !important;
+  gap: clamp(28px, 4vw, 70px) !important;
+  align-items: start !important;
+}
+
+.jld-footer-about {
+  min-width: 0 !important;
+}
+
+.jld-footer-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  color: #fff !important;
+  font-size: 24px !important;
+  line-height: 1 !important;
+  font-weight: 600 !important;
+}
+
+.jld-footer-brand img {
+  width: auto !important;
+  height: 40px !important;
+  max-height: 40px !important;
+  object-fit: contain !important;
+}
+
+.jld-footer-about > p {
+  margin: 11px 0 0 !important;
+  color: rgba(255,255,255,.73) !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+.jld-footer h2 {
+  margin: 2px 0 15px !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+}
+
+.jld-footer-links > a {
+  display: block !important;
+  width: fit-content !important;
+  margin: 0 0 9px !important;
+  color: rgba(255,255,255,.77) !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  font-weight: 400 !important;
+}
+
+.jld-social {
+  display: flex !important;
+  gap: 8px !important;
+  margin-top: 14px !important;
+}
+
+.jld-social a {
+  width: 30px !important;
+  height: 30px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  background: rgba(255,255,255,.12) !important;
+}
+
+.jld-social a:hover {
+  background: rgba(255,255,255,.20) !important;
+}
+
+.jld-social svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+.jld-store-buttons {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-top: 14px !important;
+}
+
+.jld-store-button {
+  min-width: 140px !important;
+  min-height: 42px !important;
+  display: grid !important;
+  grid-template-columns: 27px auto !important;
+  gap: 8px !important;
+  align-items: center !important;
+  padding: 5px 10px !important;
+  border: 1px solid rgba(255,255,255,.42) !important;
+  border-radius: 6px !important;
+  color: #fff !important;
+  background: #050505 !important;
+}
+
+.jld-store-button svg {
+  width: 25px !important;
+  height: 25px !important;
+}
+
+.jld-store-button span,
+.jld-store-button small,
+.jld-store-button strong {
+  display: block !important;
+}
+
+.jld-store-button small {
+  color: rgba(255,255,255,.8) !important;
+  font-size: 7px !important;
+  line-height: 1.05 !important;
+}
+
+.jld-store-button strong {
+  margin-top: 2px !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  font-weight: 500 !important;
+}
+
+.jld-footer-contact > a {
+  display: grid !important;
+  grid-template-columns: 20px minmax(0,1fr) !important;
+  gap: 10px !important;
+  align-items: center !important;
+  margin-top: 13px !important;
+  color: rgba(255,255,255,.8) !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+}
+
+.jld-footer-contact svg {
+  color: #fff !important;
+}
+
+.jld-footer-links > a:hover,
+.jld-footer-contact > a:hover {
+  color: #fff !important;
+}
+
+.jld-copyright {
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  margin-top: 24px !important;
+  padding-top: 15px !important;
+  border-top: 1px solid rgba(255,255,255,.16) !important;
+  color: rgba(255,255,255,.68) !important;
+  font-size: 9px !important;
+}
+
+@media (max-width: 1180px) {
+  .jld-footer .jld-container {
+    width: min(100% - 36px, 1020px) !important;
+  }
+
+  .jld-footer-grid {
+    grid-template-columns: 1.3fr .7fr .7fr .8fr 1fr !important;
+    gap: 26px !important;
+  }
+
+  .jld-store-button {
+    min-width: 126px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .jld-footer {
+    padding-top: 30px !important;
+  }
+
+  .jld-footer .jld-container {
+    width: min(100% - 28px, 720px) !important;
+  }
+
+  .jld-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px 36px !important;
+  }
+
+  .jld-footer-about,
+  .jld-footer-contact {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .jld-footer {
+    padding: 27px 0 16px !important;
+  }
+
+  .jld-footer .jld-container {
+    width: calc(100% - 24px) !important;
+  }
+
+  .jld-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 25px 18px !important;
+  }
+
+  .jld-footer-brand {
+    font-size: 21px !important;
+  }
+
+  .jld-footer-brand img {
+    height: 34px !important;
+  }
+
+  .jld-store-buttons {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    padding-bottom: 2px !important;
+    scrollbar-width: none !important;
+  }
+
+  .jld-store-buttons::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .jld-store-button {
+    min-width: 138px !important;
+  }
+
+  .jld-copyright {
+    flex-direction: column !important;
+    gap: 6px !important;
+    margin-top: 22px !important;
+  }
+}
+
+/* JL_DASHBOARD_CUP_AND_FOOTER_V2_END */

@@ -2,21 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import StudentSidebar from '../../components/StudentSidebar';
 import { useEffect, useMemo, useState } from 'react';
-
-const sidebarItems = [
-  ['dashboard', 'Dashboard', '/student-dashboard'],
-  ['courses', 'My Courses', '/my-courses'],
-  ['games', 'Games', '/games'],
-  ['practice', 'Practice', '#practice'],
-  ['progress', 'Progress', '#progress'],
-  ['achievements', 'Achievements', '#achievements'],
-  ['certificates', 'Certificates', '#certificates'],
-  ['parent', 'Parent Zone', '/parent-zone'],
-  ['billing', 'Billing & Plans', '#billing'],
-  ['settings', 'Settings', '/settings'],
-  ['support', 'Help & Support', '#support'],
-];
 
 const courseMap = {
   'logical-thinking': {
@@ -115,110 +102,6 @@ const games = [
   ['🔢', 'Math Logic', 'Level 5', 'Puzzle', '★★★★★', 'math'],
 ];
 
-function SidebarIcon({ name }) {
-  const common = {
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: 1.8,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-  };
-
-  switch (name) {
-    case 'dashboard':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
-          <path d="m3 11 9-8 9 8" />
-          <path d="M5.5 10v10h13V10M9 20v-6h6v6" />
-        </svg>
-      );
-
-    case 'courses':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
-          <path d="M12 3 4.5 6.8v10.4L12 21l7.5-3.8V6.8L12 3Z" />
-          <path d="M12 3v18M4.5 6.8 12 11l7.5-4.2" />
-        </svg>
-      );
-
-    case 'games':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
-          <path d="M8 8h8c3.5 0 5.8 2.7 5 6.1l-.7 3c-.5 2.1-3.2 2.7-4.5 1l-1.5-2h-4.6l-1.5 2c-1.3 1.7-4 .9-4.5-1l-.7-3C2.2 10.7 4.5 8 8 8Z" />
-          <path d="M7 12v4M5 14h4M16.5 13h.1M19 15h.1" />
-        </svg>
-      );
-
-    case 'practice':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
-          <path d="M5 3h10l4 4v14H5V3Z" />
-          <path d="M15 3v5h5M8 12h7M8 16h5" />
-          <path d="m15.5 17.5 3.8-3.8 1 1-3.8 3.8-1.8.8.8-1.8Z" />
-        </svg>
-      );
-
-    case 'progress':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
-          <path d="M4 20h16" />
-          <path d="M6 17v-5M10 17V7M14 17v-8M18 17V4" />
-        </svg>
-      );
-
-    case 'achievements':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
-          <path d="M8 4h8v4a4 4 0 0 1-8 0V4Z" />
-          <path d="M8 6H4v1a5 5 0 0 0 5 5M16 6h4v1a5 5 0 0 1-5 5" />
-          <path d="M12 12v5M8 21h8M9 17h6v4H9z" />
-        </svg>
-      );
-
-    case 'certificates':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
-          <rect x="4" y="5" width="16" height="13" rx="2" />
-          <path d="M8 9h8M8 13h5" />
-          <path d="m15.5 17 1.5 4 1.5-2 2 .5-1.5-4" />
-        </svg>
-      );
-
-    case 'parent':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
-          <circle cx="12" cy="7" r="3.2" />
-          <path d="M5 20c.7-4.7 3-7 7-7s6.3 2.3 7 7" />
-        </svg>
-      );
-
-    case 'billing':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
-          <rect x="3.5" y="6" width="17" height="13" rx="2" />
-          <path d="M3.5 10h17M7 15h4" />
-          <path d="M8 6V4h8v2" />
-        </svg>
-      );
-
-    case 'settings':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
-          <circle cx="12" cy="12" r="3" />
-          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z" />
-        </svg>
-      );
-
-    default:
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
-          <circle cx="12" cy="12" r="9" />
-          <path d="M9.8 9a2.4 2.4 0 1 1 3.7 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.1" />
-        </svg>
-      );
-  }
-}
-
 function SearchIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -281,53 +164,16 @@ export default function CourseLearningClient({ slug }) {
 
   return (
     <main className="jlcl-page">
-      <aside className={sidebarOpen ? 'jlcl-sidebar is-open' : 'jlcl-sidebar'}>
-        <div className="jlcl-sidebar-inner">
-          <Link className="jlcl-brand" href="/student-dashboard">
-            <Image
-              src="/assets/juniorlabs-jl-logo.png"
-              alt=""
-              width={42}
-              height={36}
-              priority
-            />
-            <span>JuniorLabs</span>
-          </Link>
-
-          <nav className="jlcl-side-nav" aria-label="Student navigation">
-            {sidebarItems.map(function renderSidebarItem(item) {
-              return (
-                <Link
-                  className={item[1] === 'My Courses' ? 'is-active' : ''}
-                  href={item[2]}
-                  key={item[1]}
-                  onClick={function closeSidebar() {
-                    setSidebarOpen(false);
-                  }}
-                >
-                  <span aria-hidden="true">
-                    <SidebarIcon name={item[0]} />
-                  </span>
-                  <b>{item[1]}</b>
-                </Link>
-              );
-            })}
-          </nav>
-
-          <section className="jlcl-child-card">
-            <div className="jlcl-avatar jlcl-avatar-large" aria-hidden="true">👦</div>
-            <div>
-              <strong>Arjun Sharma</strong>
-              <span>Grade 5</span>
-            </div>
-
-            <button type="button">
-              <span>Switch Child</span>
-              <b aria-hidden="true">⇄</b>
-            </button>
-          </section>
-        </div>
-      </aside>
+      <StudentSidebar
+        prefix="jlcl"
+        open={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        openClass="is-open"
+        activeClass="is-active"
+        navClass="jlcl-side-nav"
+        childClass="jlcl-child-card"
+        avatarClass="jlcl-avatar jlcl-avatar-large"
+      />
 
       {sidebarOpen ? (
         <button

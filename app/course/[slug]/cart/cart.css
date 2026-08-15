@@ -1,0 +1,1245 @@
+:root {
+  --jlcart-sidebar-width: 213px;
+  --jlcart-topbar-height: 68px;
+  --jlcart-right-width: 325px;
+  --jlcart-purple: #6542e6;
+  --jlcart-purple-dark: #5532d8;
+  --jlcart-navy: #10194a;
+  --jlcart-copy: #536087;
+  --jlcart-line: #e5e8f0;
+  --jlcart-bg: #f8f9fc;
+}
+
+html.jlcart-scroll-root,
+body.jlcart-scroll-root {
+  width: 100% !important;
+  min-height: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+body.jlcart-scroll-root {
+  margin: 0 !important;
+  background: var(--jlcart-bg) !important;
+}
+
+.jlcart-page,
+.jlcart-page * {
+  box-sizing: border-box;
+}
+
+.jlcart-page {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: var(--jlcart-sidebar-width) minmax(0, 1fr);
+  color: var(--jlcart-navy);
+  background: var(--jlcart-bg);
+  font-family:
+    Inter,
+    Nunito,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.jlcart-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.jlcart-page button,
+.jlcart-page input {
+  font: inherit;
+}
+
+/* Shared left sidebar */
+.jlcart-sidebar {
+  width: var(--jlcart-sidebar-width);
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  z-index: 75;
+  border-right: 1px solid #e7eaf2;
+  background: #fff;
+}
+
+.jlcart-sidebar-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 14px 16px;
+  overflow-y: auto;
+}
+
+.jlcart-brand {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 7px 16px;
+  color: #5032d6;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.jlcart-brand img {
+  width: 37px;
+  height: auto;
+}
+
+.jlcart-side-nav {
+  display: grid;
+  gap: 5px;
+}
+
+.jlcart-side-nav a {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 11px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: #334572;
+  font-size: 12px;
+}
+
+.jlcart-side-nav a > span {
+  width: 20px;
+  height: 20px;
+}
+
+.jlcart-side-nav svg {
+  width: 100%;
+  height: 100%;
+}
+
+.jlcart-side-nav a b {
+  font-weight: 500;
+}
+
+.jlcart-side-nav a.is-active {
+  color: #6747e8;
+  background: #f1eeff;
+}
+
+.jlcart-side-nav a.is-active b {
+  font-weight: 600;
+}
+
+.jlcart-child-card {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  margin-top: auto;
+  padding: 11px;
+  border: 1px solid var(--jlcart-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.jlcart-sidebar-avatar {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #4d35d2;
+  background: #efeaff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.jlcart-child-card strong,
+.jlcart-child-card span {
+  display: block;
+}
+
+.jlcart-child-card strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.jlcart-child-card span {
+  margin-top: 2px;
+  color: #6a7698;
+  font-size: 9px;
+}
+
+.jlcart-child-card button {
+  grid-column: 1 / -1;
+  min-height: 34px;
+  border: 1px solid #e0e4ed;
+  border-radius: 8px;
+  color: #5c3ee2;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* top */
+.jlcart-content {
+  min-width: 0;
+  min-height: 100dvh;
+}
+
+.jlcart-topbar {
+  min-height: var(--jlcart-topbar-height);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  padding: 9px 24px;
+  border-bottom: 1px solid #e7eaf1;
+  background: rgba(255,255,255,.97);
+  backdrop-filter: blur(16px);
+}
+
+.jlcart-search {
+  width: min(470px, 47vw);
+  min-height: 38px;
+  display: grid;
+  grid-template-columns: 18px minmax(0,1fr) 18px;
+  gap: 8px;
+  align-items: center;
+  margin-left: clamp(20px, 17vw, 235px);
+  padding: 0 13px;
+  border: 1px solid #dce1ed;
+  border-radius: 11px;
+  color: #526188;
+  background: #fff;
+}
+
+.jlcart-search input {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #28355f;
+  background: transparent;
+  font-size: 11px;
+}
+
+.jlcart-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.jlcart-xp {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid #e1e4ec;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 10px;
+}
+
+.jlcart-xp svg {
+  color: #f3b023;
+}
+
+.jlcart-xp strong {
+  font-weight: 600;
+}
+
+.jlcart-notification,
+.jlcart-mobile-topbar > button {
+  position: relative;
+  border: 0;
+  color: #2c3962;
+  background: transparent;
+}
+
+.jlcart-notification {
+  width: 38px;
+  height: 38px;
+}
+
+.jlcart-notification > span,
+.jlcart-mobile-topbar > button:last-child > span {
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #ed3552;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.jlcart-profile {
+  display: grid;
+  grid-template-columns: 38px auto 14px;
+  gap: 8px;
+  align-items: center;
+  border: 0;
+  color: var(--jlcart-navy);
+  background: transparent;
+}
+
+.jlcart-profile-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #5034d6;
+  background: #eeeaff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.jlcart-profile strong,
+.jlcart-profile small {
+  display: block;
+  text-align: left;
+}
+
+.jlcart-profile strong {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.jlcart-profile small {
+  margin-top: 2px;
+  color: #77819e;
+  font-size: 8px;
+}
+
+.jlcart-mobile-topbar {
+  display: none;
+}
+
+/* layout */
+.jlcart-workspace {
+  width: min(1280px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--jlcart-right-width);
+  gap: 22px;
+  margin: 0 auto;
+  padding: 15px 20px 34px;
+}
+
+.jlcart-main-column {
+  min-width: 0;
+}
+
+.jlcart-breadcrumb {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  color: #69769a;
+  font-size: 9.5px;
+  white-space: nowrap;
+}
+
+.jlcart-breadcrumb a:not(:first-child) {
+  color: #6445df;
+}
+
+.jlcart-breadcrumb span {
+  color: #263259;
+}
+
+.jlcart-heading {
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 4px 6px 10px;
+}
+
+.jlcart-heading h1 {
+  margin: 0;
+  font-size: clamp(28px, 2.45vw, 40px);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  font-weight: 600;
+}
+
+.jlcart-heading p {
+  margin: 12px 0 0;
+  color: #4f5e84;
+  font-size: 10.5px;
+}
+
+.jlcart-heading-art {
+  width: 190px;
+  height: 100px;
+  position: relative;
+  flex: 0 0 190px;
+  color: #6542e5;
+}
+
+.jlcart-cart-outline {
+  position: absolute;
+  right: 15px;
+  bottom: 0;
+  transform: rotate(-3deg);
+}
+
+.jlcart-heading-art img {
+  width: 82px;
+  height: auto;
+  position: absolute;
+  right: 43px;
+  top: 4px;
+  object-fit: contain;
+}
+
+/* children */
+.jlcart-children-card {
+  padding: 16px;
+  border: 1px solid var(--jlcart-line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.jlcart-children-card > header,
+.jlcart-course-section > header,
+.jlcart-summary > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jlcart-children-card > header > div,
+.jlcart-summary > header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.jlcart-children-card > header > div > span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #6442e5;
+  background: #f2efff;
+}
+
+.jlcart-children-card h2,
+.jlcart-course-section h2,
+.jlcart-summary h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.jlcart-children-card > header > b {
+  color: #6442e5;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.jlcart-children-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.jlcart-child-select {
+  min-height: 250px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 12px 14px;
+  border: 1px solid #e3e7ef;
+  border-radius: 11px;
+  color: var(--jlcart-navy);
+  background: #fff;
+  cursor: pointer;
+}
+
+.jlcart-child-select.is-selected {
+  border-color: #8b6df0;
+  box-shadow: inset 0 0 0 1px #8b6df0;
+}
+
+.jlcart-select-box,
+.jlcart-course-check {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d9deea;
+  border-radius: 4px;
+  color: #fff;
+  background: #fff;
+}
+
+.is-selected > .jlcart-select-box,
+.is-selected > .jlcart-course-check {
+  border-color: #6542e6;
+  background: #6542e6;
+}
+
+.jlcart-avatar {
+  width: 86px;
+  height: 86px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.jlcart-avatar.blue {
+  color: #2557c8;
+  background: linear-gradient(145deg,#dce7ff,#edf3ff);
+}
+
+.jlcart-avatar.pink {
+  color: #ca4271;
+  background: linear-gradient(145deg,#ffe0eb,#fff0f5);
+}
+
+.jlcart-avatar.purple {
+  color: #6841d7;
+  background: linear-gradient(145deg,#e9ddff,#f5efff);
+}
+
+.jlcart-avatar.rose {
+  color: #d54b65;
+  background: linear-gradient(145deg,#ffe4e8,#fff1f3);
+}
+
+.jlcart-avatar.compact {
+  width: 34px;
+  height: 34px;
+  margin-left: -7px;
+  border: 2px solid #fff;
+  font-size: 8px;
+}
+
+.jlcart-avatar.compact:first-child {
+  margin-left: 0;
+}
+
+.jlcart-child-select > strong {
+  margin-top: 13px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.jlcart-child-select > small {
+  margin-top: 5px;
+  color: #334168;
+  font-size: 9px;
+}
+
+.jlcart-progress-badge {
+  min-height: 25px;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 15px;
+  padding: 0 11px;
+  border-radius: 7px;
+  font-size: 8.5px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.jlcart-progress-badge.green {
+  color: #288a44;
+  background: #e6f6e7;
+}
+
+.jlcart-progress-badge.orange {
+  color: #df6a19;
+  background: #fff0df;
+}
+
+.jlcart-progress-badge.blue {
+  color: #2760d7;
+  background: #e8f0ff;
+}
+
+.jlcart-child-select > em {
+  margin-top: 11px;
+  color: #57658a;
+  font-size: 8.5px;
+  font-style: normal;
+}
+
+.jlcart-assignment-note {
+  min-height: 80px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 70px;
+  gap: 10px;
+  align-items: center;
+  margin-top: 15px;
+  padding: 13px 16px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#fafbff,#f5f3ff);
+}
+
+.jlcart-assignment-note > span:first-child {
+  color: #6542e6;
+}
+
+.jlcart-assignment-note strong,
+.jlcart-assignment-note p {
+  display: block;
+  margin: 0;
+}
+
+.jlcart-assignment-note strong {
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.jlcart-assignment-note p {
+  margin-top: 5px;
+  color: #667394;
+  font-size: 8.5px;
+}
+
+.jlcart-note-decoration {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  color: #6a45e4;
+  transform: rotate(-8deg);
+}
+
+/* course selector */
+.jlcart-course-section {
+  margin-top: 15px;
+}
+
+.jlcart-course-section > header {
+  padding: 0 6px 9px;
+}
+
+.jlcart-course-section > header button {
+  border: 0;
+  color: #6444e2;
+  background: transparent;
+  font-size: 8.5px;
+  font-weight: 500;
+}
+
+.jlcart-course-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(140px, 1fr));
+  gap: 10px;
+  overflow-x: auto;
+  padding: 1px 1px 4px;
+  scrollbar-width: thin;
+}
+
+.jlcart-course-card {
+  min-width: 140px;
+  position: relative;
+  overflow: hidden;
+  padding: 0 0 10px;
+  border: 1px solid #e2e6ee;
+  border-radius: 9px;
+  color: var(--jlcart-navy);
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jlcart-course-card.is-selected {
+  border-color: #8a6bf0;
+  box-shadow: inset 0 0 0 1px #8a6bf0;
+}
+
+.jlcart-course-check {
+  z-index: 3;
+}
+
+.jlcart-course-image {
+  height: 94px;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #edf0f7;
+}
+
+.jlcart-course-image img {
+  object-fit: cover;
+}
+
+.jlcart-course-card > strong {
+  display: block;
+  padding: 9px 10px 0;
+  overflow: hidden;
+  font-size: 9px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jlcart-course-tags {
+  display: flex;
+  gap: 5px;
+  padding: 7px 10px 0;
+}
+
+.jlcart-course-tags i {
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: #6445e2;
+  background: #f1edff;
+  font-size: 6.8px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.jlcart-course-price {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 10px 0;
+}
+
+.jlcart-course-price del {
+  color: #1f2a50;
+  font-size: 8px;
+}
+
+.jlcart-course-price > b {
+  color: #2da24e;
+  font-size: 7px;
+  font-weight: 600;
+}
+
+.jlcart-course-price > strong {
+  margin-left: auto;
+  color: #259142;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+/* cart summary */
+.jlcart-summary {
+  min-width: 0;
+  position: sticky;
+  top: calc(var(--jlcart-topbar-height) + 16px);
+  align-self: start;
+  padding: 16px;
+  border: 1px solid var(--jlcart-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(35,46,89,.035);
+}
+
+.jlcart-summary > header {
+  justify-content: flex-start;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e9ebf1;
+}
+
+.jlcart-summary > header > span {
+  color: #6743e6;
+}
+
+.jlcart-summary-course {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  gap: 13px;
+  padding: 14px 0;
+}
+
+.jlcart-summary-image {
+  height: 110px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #6040dc;
+}
+
+.jlcart-summary-image img {
+  object-fit: cover;
+}
+
+.jlcart-summary-course h3 {
+  margin: 3px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.jlcart-summary-tags {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.jlcart-summary-tags span {
+  padding: 4px 7px;
+  border-radius: 6px;
+  color: #6745e4;
+  background: #f1edff;
+  font-size: 7px;
+  font-weight: 500;
+}
+
+.jlcart-summary-course p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 0 0;
+  color: #465477;
+  font-size: 8px;
+}
+
+.jlcart-summary-course p svg {
+  color: #586b9a;
+}
+
+.jlcart-selected-row {
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: auto 22px 1fr;
+  gap: 8px;
+  align-items: center;
+  border-top: 1px solid #e9ebf1;
+  border-bottom: 1px solid #e9ebf1;
+  color: #647091;
+  font-size: 8px;
+}
+
+.jlcart-selected-row > b {
+  color: #6744e5;
+  font-weight: 600;
+}
+
+.jlcart-selected-row > div {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.jlcart-pricing {
+  padding: 12px 0;
+  border-bottom: 1px solid #e9ebf1;
+}
+
+.jlcart-pricing p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 7px 0;
+  color: #3f4c70;
+  font-size: 8.5px;
+}
+
+.jlcart-pricing strong {
+  font-weight: 600;
+}
+
+.jlcart-pricing .discount {
+  color: #249846;
+}
+
+.jlcart-pricing .green {
+  color: #249846;
+}
+
+.jlcart-pricing .subtotal {
+  margin-top: 7px;
+  padding-top: 12px;
+  border-top: 1px solid #e9ebf1;
+  color: #1d284d;
+}
+
+.jlcart-coupon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.jlcart-coupon > div {
+  min-height: 38px;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 7px;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid #dfe3ed;
+  border-radius: 7px;
+  color: #6573a0;
+}
+
+.jlcart-coupon input {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #2f3b62;
+  background: transparent;
+  font-size: 8px;
+}
+
+.jlcart-coupon > button {
+  border: 1px solid #6745e6;
+  border-radius: 7px;
+  color: #6745e6;
+  background: #fff;
+  font-size: 8.5px;
+  font-weight: 600;
+}
+
+.jlcart-applied-coupon {
+  display: grid;
+  grid-template-columns: auto 24px 1fr;
+  gap: 4px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.jlcart-applied-coupon > span {
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px;
+  border-radius: 6px;
+  color: #2b8d44;
+  background: #e6f5e7;
+  font-size: 7.5px;
+  font-weight: 500;
+}
+
+.jlcart-applied-coupon button {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  color: #447654;
+  background: transparent;
+}
+
+.jlcart-applied-coupon strong {
+  justify-self: end;
+  color: #249846;
+  font-size: 8.5px;
+  font-weight: 600;
+}
+
+.jlcart-total {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: linear-gradient(90deg,#f8f8ff,#f3f0ff);
+}
+
+.jlcart-total > span {
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.jlcart-total small {
+  color: #77819e;
+  font-size: 6.8px;
+  font-weight: 400;
+}
+
+.jlcart-total strong {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.jlcart-assign-copy {
+  margin: 14px 0 0;
+  color: #667394;
+  font-size: 8px;
+}
+
+.jlcart-checkout {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  border-radius: 8px;
+  color: #fff !important;
+  background: linear-gradient(90deg,#6845e8,#592fdb);
+  box-shadow: 0 9px 18px rgba(95,55,221,.16);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.jlcart-summary footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid #e9ebf1;
+}
+
+.jlcart-summary footer > div {
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr);
+  gap: 6px;
+}
+
+.jlcart-summary footer > div > span {
+  color: #5d62d9;
+}
+
+.jlcart-summary footer p {
+  margin: 0;
+}
+
+.jlcart-summary footer strong,
+.jlcart-summary footer small {
+  display: block;
+}
+
+.jlcart-summary footer strong {
+  font-size: 7.5px;
+  font-weight: 600;
+}
+
+.jlcart-summary footer small {
+  margin-top: 3px;
+  color: #78829f;
+  font-size: 6.5px;
+  line-height: 1.35;
+}
+
+/* 110% zoom */
+@media (max-width: 1320px) {
+  :root {
+    --jlcart-sidebar-width: 202px;
+    --jlcart-right-width: 300px;
+  }
+
+  .jlcart-workspace {
+    gap: 14px;
+    padding-inline: 14px;
+  }
+
+  .jlcart-search {
+    margin-left: clamp(12px, 8vw, 100px);
+  }
+
+  .jlcart-children-grid {
+    gap: 8px;
+  }
+
+  .jlcart-child-select {
+    min-height: 228px;
+    padding-inline: 8px;
+  }
+
+  .jlcart-avatar {
+    width: 72px;
+    height: 72px;
+    font-size: 16px;
+  }
+
+  .jlcart-course-grid {
+    grid-template-columns: repeat(5, 150px);
+  }
+}
+
+@media (max-width: 1120px) {
+  .jlcart-page {
+    display: block;
+  }
+
+  .jlcart-sidebar {
+    width: min(290px, 86vw);
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+    box-shadow: 18px 0 45px rgba(22,31,66,.16);
+  }
+
+  .jlcart-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .jlcart-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    border: 0;
+    background: rgba(18,26,60,.36);
+  }
+
+  .jlcart-topbar {
+    display: none;
+  }
+
+  .jlcart-mobile-topbar {
+    min-height: 58px;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e7e9ef;
+    background: rgba(255,255,255,.96);
+  }
+
+  .jlcart-mobile-topbar > button {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+  }
+
+  .jlcart-mobile-topbar > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #4930d1;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .jlcart-mobile-topbar > a img {
+    width: 28px;
+    height: auto;
+  }
+
+  .jlcart-workspace {
+    width: min(900px, 100%);
+    grid-template-columns: 1fr;
+  }
+
+  .jlcart-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .jlcart-workspace {
+    padding: 10px 9px 28px;
+  }
+
+  .jlcart-heading {
+    min-height: auto;
+    padding-block: 10px 18px;
+  }
+
+  .jlcart-heading-art {
+    width: 120px;
+    height: 80px;
+    flex-basis: 120px;
+  }
+
+  .jlcart-cart-outline {
+    right: 0;
+    transform: scale(.8);
+    transform-origin: right bottom;
+  }
+
+  .jlcart-heading-art img {
+    width: 60px;
+    right: 17px;
+    top: 5px;
+  }
+
+  .jlcart-heading h1 {
+    font-size: 29px;
+  }
+
+  .jlcart-children-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jlcart-assignment-note {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .jlcart-note-decoration {
+    display: none;
+  }
+
+  .jlcart-course-grid {
+    grid-template-columns: repeat(5, 160px);
+  }
+
+  .jlcart-summary {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .jlcart-heading-art {
+    display: none;
+  }
+
+  .jlcart-children-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .jlcart-child-select {
+    min-height: 220px;
+  }
+
+  .jlcart-avatar {
+    width: 68px;
+    height: 68px;
+  }
+
+  .jlcart-summary-course {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+
+  .jlcart-summary-image {
+    height: 98px;
+  }
+
+  .jlcart-coupon {
+    grid-template-columns: minmax(0, 1fr) 66px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jlcart-page *,
+  .jlcart-page *::before,
+  .jlcart-page *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

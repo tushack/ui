@@ -57,3 +57,17 @@
 .sd-child-card button { display:inline-flex!important; align-items:center!important; justify-content:center!important; gap:8px!important; white-space:nowrap!important; }
 .sd-child-card button span { display:inline-flex!important; align-items:center!important; margin:0!important; line-height:1!important; }
 /* JL_STUDENT_SIDEBAR_FIX_END */
+
+
+/* JL_COURSE_DETAIL_LINK_PATCH */
+.sd-course-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+.sd-course-title-link h3 {
+  transition: color 150ms ease;
+}
+.sd-course-title-link:hover h3,
+.sd-course-title-link:focus-visible h3 {
+  color: #5f42e5;
+}

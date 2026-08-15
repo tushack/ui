@@ -2,21 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import StudentSidebar from '../components/StudentSidebar';
 import { useEffect, useState } from 'react';
-
-const navItems = [
-  ['dashboard', 'Dashboard', '/student-dashboard'],
-  ['courses', 'My Courses', '/my-courses'],
-  ['games', 'Games', '/games'],
-  ['practice', 'Practice', '#practice'],
-  ['progress', 'Progress', '#progress'],
-  ['achievements', 'Achievements', '#achievements'],
-  ['certificates', 'Certificates', '#certificates'],
-  ['parent', 'Parent Zone', '/parent-zone'],
-  ['billing', 'Billing & Plans', '#billing'],
-  ['settings', 'Settings', '/settings'],
-  ['support', 'Help & Support', '#support'],
-];
 
 const children = [
   { avatar: '👦', name: 'Arjun Sharma', grade: 'Grade 5', progress: 78, lessons: '48 / 61' },
@@ -89,29 +76,16 @@ export default function ParentZoneClient() {
 
   return (
     <main className="jlpz-page">
-      <aside className={menuOpen ? 'jlpz-sidebar open' : 'jlpz-sidebar'}>
-        <div className="jlpz-sidebar-inner">
-          <Link className="jlpz-brand" href="/student-dashboard">
-            <Image src="/assets/juniorlabs-jl-logo.png" alt="" width={42} height={36} priority />
-            <span>JuniorLabs</span>
-          </Link>
-
-          <nav className="jlpz-side-nav" aria-label="Student navigation">
-            {navItems.map((item) => (
-              <Link className={item[1] === 'Parent Zone' ? 'active' : ''} href={item[2]} key={item[1]} onClick={() => setMenuOpen(false)}>
-                <span aria-hidden="true"><Icon name={item[0]} /></span>
-                <b>{item[1]}</b>
-              </Link>
-            ))}
-          </nav>
-
-          <section className="jlpz-switch-card">
-            <div className="jlpz-avatar large" aria-hidden="true">👦</div>
-            <div><strong>Arjun Sharma</strong><span>Grade 5</span></div>
-            <button type="button"><span aria-hidden="true">⇄</span>Switch Child</button>
-          </section>
-        </div>
-      </aside>
+      <StudentSidebar
+        prefix="jlpz"
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        openClass="open"
+        activeClass="active"
+        navClass="jlpz-side-nav"
+        childClass="jlpz-switch-card"
+        avatarClass="jlpz-avatar large"
+      />
 
       {menuOpen ? <button className="jlpz-overlay" type="button" aria-label="Close navigation" onClick={() => setMenuOpen(false)} /> : null}
 
